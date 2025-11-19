@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Portfolio Artístico | Primer Carboncillo</title>
+    <style>
+        /* ============================================
+           VARIABLES CSS
+        ============================================ */
+        :root {
+            --negro-profundo: #050505;
+            --gris-carbon: #141414;
+            --gris-antracita: #1e1e1e;
+            --gris-medio: #2a2a2a;
+            --dorado-clasico: #d4af37;
+            --dorado-oscuro: #9d7d1f;
+            --blanco-hueso: #f5f5f0;
+            --verde-exito: #2ecc71;
+            --naranja-atencion: #e67e22;
+            --rojo-critico: #e74c3c;
+            --azul-info: #3498db;
+
+            --shadow-soft: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.5);
+            --shadow-hard: 0 20px 60px rgba(0,0,0,0.8);
+
+            --transition-fast: 0.2s ease-out;
+            --transition-normal: 0.3s ease-out;
+            --transition-slow: 0.5s ease-out;
+        }
+
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: var(--negro-profundo);
+            color: var(--blanco-hueso);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           HERO SECTION FULLSCREEN
+        ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(212,175,55,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--dorado-clasico);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dorado-clasico);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 200;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--blanco-hueso) 0%, var(--dorado-clasico) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: #999;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--dorado-clasico);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--dorado-clasico);
+            opacity: 0.5;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        /* ============================================
+           CONTAINER & SECTIONS
+        ============================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            color: var(--blanco-hueso);
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           MÉTRICAS VISUALES
+        ============================================ */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--gris-carbon) 0%, var(--gris-antracita) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dorado-oscuro), var(--dorado-clasico));
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--dorado-clasico);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .metric-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #999;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dorado-clasico);
+        }
+
+        .progress-bar-container {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gris-medio);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dorado-oscuro), var(--dorado-clasico));
+            border-radius: 10px;
+            transition: width 1s ease-out;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .skill-level {
+            display: flex;
+            gap: 4px;
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gris-medio);
+            transition: all var(--transition-normal);
+        }
+
+        .skill-dot.active {
+            background: var(--dorado-clasico);
+            box-shadow: 0 0 10px var(--dorado-clasico);
+        }
+
+        /* ============================================
+           GALERÍA INTERACTIVA
+        ============================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all var(--transition-slow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            transform: translateY(100%);
+            transition: all var(--transition-normal);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 5px;
+        }
+
+        .gallery-caption {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* ============================================
+           LIGHTBOX
+        ============================================ */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            transition: all var(--transition-fast);
+            z-index: 10000;
+        }
+
+        .lightbox-close:hover {
+            background: var(--dorado-clasico);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            transition: all var(--transition-fast);
+        }
+
+        .lightbox-nav:hover {
+            background: var(--dorado-clasico);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* ============================================
+           CARDS GLASSMORPHISM (SESIONES)
+        ============================================ */
+        .sessions-timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .session-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .session-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--dorado-clasico), transparent, var(--dorado-clasico));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .session-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .session-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-clasico));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--negro-profundo);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .session-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .session-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--dorado-clasico);
+            margin-bottom: 8px;
+        }
+
+        .session-date {
+            font-size: 0.9rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .session-rating {
+            display: flex;
+            gap: 8px;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: #333;
+            transition: all var(--transition-fast);
+        }
+
+        .star.active {
+            color: var(--dorado-clasico);
+            filter: drop-shadow(0 0 5px var(--dorado-clasico));
+        }
+
+        .star.half {
+            background: linear-gradient(90deg, var(--dorado-clasico) 50%, #333 50%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .session-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .session-image {
+            aspect-ratio: 3/4;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .session-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all var(--transition-normal);
+        }
+
+        .session-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .session-image-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--negro-profundo);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .session-analysis {
+            margin-top: 30px;
+        }
+
+        .analysis-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .analysis-header h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--dorado-clasico);
+            letter-spacing: 1px;
+        }
+
+        .analysis-toggle {
+            color: var(--dorado-clasico);
+            transition: transform var(--transition-fast);
+        }
+
+        .analysis-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .analysis-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-slow);
+        }
+
+        .analysis-content.open {
+            max-height: 3000px;
+        }
+
+        .analysis-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .analysis-item {
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-left: 3px solid var(--verde-exito);
+            border-radius: 8px;
+        }
+
+        .analysis-item.warning {
+            border-left-color: var(--naranja-atencion);
+        }
+
+        .analysis-item.critical {
+            border-left-color: var(--rojo-critico);
+        }
+
+        .analysis-item.achievement {
+            border-left-color: var(--dorado-clasico);
+        }
+
+        .analysis-item.info {
+            border-left-color: var(--azul-info);
+        }
+
+        .analysis-item h4 {
+            font-size: 1rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-icon {
+            font-size: 1.2rem;
+        }
+
+        .analysis-item p {
+            color: #bbb;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .analysis-item ul {
+            margin-top: 10px;
+            margin-left: 20px;
+            color: #bbb;
+        }
+
+        .analysis-item li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .analysis-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--dorado-clasico);
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           COMPARADOR ANTES/DESPUÉS
+        ============================================ */
+        .comparator {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            aspect-ratio: 4/3;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hard);
+        }
+
+        .comparator-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .comparator-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .comparator-before {
+            z-index: 2;
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .comparator-slider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--dorado-clasico);
+            z-index: 3;
+            cursor: ew-resize;
+        }
+
+        .comparator-slider::before {
+            content: '◄►';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--dorado-clasico);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--negro-profundo);
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .comparator-label {
+            position: absolute;
+            bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.8);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 4;
+        }
+
+        .comparator-label.before {
+            left: 20px;
+            color: var(--dorado-clasico);
+        }
+
+        .comparator-label.after {
+            right: 20px;
+            color: var(--verde-exito);
+        }
+
+        /* ============================================
+           PRÓXIMA SESIÓN
+        ============================================ */
+        .next-session {
+            background: linear-gradient(135deg, var(--gris-carbon), var(--gris-antracita));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-session::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .next-session-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-session h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--dorado-clasico);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            font-size: 1.2rem;
+            color: #999;
+            margin-bottom: 40px;
+        }
+
+        .checklist {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--dorado-clasico);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: var(--dorado-clasico);
+        }
+
+        .checkbox::after {
+            content: '✓';
+            color: var(--negro-profundo);
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .checklist-item.checked .checkbox::after {
+            opacity: 1;
+        }
+
+        .checklist-text {
+            flex: 1;
+            color: #ccc;
+            font-size: 1rem;
+            transition: color var(--transition-fast);
+        }
+
+        .checklist-item.checked .checklist-text {
+            color: #666;
+            text-decoration: line-through;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: var(--negro-profundo);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--dorado-clasico);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .footer-author {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .footer-bottom {
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+        ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .hero {
+                height: 100svh;
+            }
+
+            .hero-badge {
+                font-size: 0.7rem;
+                padding: 7px 18px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .metric-card {
+                padding: 25px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .session-card {
+                padding: 25px;
+                margin-bottom: 30px;
+            }
+
+            .session-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .session-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .session-title {
+                font-size: 1.5rem;
+            }
+
+            .session-date {
+                font-size: 0.85rem;
+            }
+
+            .session-rating {
+                gap: 6px;
+            }
+
+            .star {
+                font-size: 1.3rem;
+            }
+
+            .session-images {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-header h3 {
+                font-size: 1.1rem;
+            }
+
+            .analysis-item {
+                padding: 18px;
+            }
+
+            .analysis-item h4 {
+                font-size: 0.95rem;
+            }
+
+            .analysis-item p,
+            .analysis-item li {
+                font-size: 0.9rem;
+            }
+
+            .tag {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+
+            .comparator {
+                aspect-ratio: 4/3;
+            }
+
+            .comparator-label {
+                font-size: 0.75rem;
+                padding: 8px 15px;
+                bottom: 15px;
+            }
+
+            .comparator-label.before {
+                left: 15px;
+            }
+
+            .comparator-label.after {
+                right: 15px;
+            }
+
+            .next-session {
+                padding: 35px 25px;
+            }
+
+            .next-session h2 {
+                font-size: 1.6rem;
+            }
+
+            .countdown {
+                font-size: 1rem;
+            }
+
+            .checklist-item {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+
+            .checkbox {
+                width: 22px;
+                height: 22px;
+            }
+
+            .checklist-text {
+                font-size: 0.9rem;
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+
+            .lightbox-close {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .footer-quote {
+                font-size: 1.1rem;
+            }
+
+            .footer-author {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-badge {
+                font-size: 0.65rem;
+                padding: 6px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .hero-stats {
+                gap: 20px;
+                flex-direction: row;
+            }
+
+            .stat-item {
+                flex: 1;
+                min-width: 90px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.85rem;
+            }
+
+            .metric-card {
+                padding: 20px;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+
+            .session-card {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .session-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .session-title {
+                font-size: 1.3rem;
+            }
+
+            .session-date {
+                font-size: 0.8rem;
+            }
+
+            .star {
+                font-size: 1.2rem;
+            }
+
+            .session-image-badge {
+                font-size: 0.65rem;
+                padding: 4px 10px;
+            }
+
+            .analysis-header h3 {
+                font-size: 1rem;
+            }
+
+            .analysis-item {
+                padding: 15px;
+            }
+
+            .analysis-item h4 {
+                font-size: 0.9rem;
+            }
+
+            .analysis-item p,
+            .analysis-item li {
+                font-size: 0.85rem;
+            }
+
+            .analysis-icon {
+                font-size: 1rem;
+            }
+
+            .tag {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .comparator {
+                border-radius: 15px;
+            }
+
+            .comparator-slider::before {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .comparator-label {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+                bottom: 12px;
+            }
+
+            .comparator-label.before {
+                left: 12px;
+            }
+
+            .comparator-label.after {
+                right: 12px;
+            }
+
+            .next-session {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .next-session h2 {
+                font-size: 1.4rem;
+            }
+
+            .countdown {
+                font-size: 0.95rem;
+            }
+
+            .checklist-item {
+                padding: 10px 12px;
+            }
+
+            .checkbox {
+                width: 20px;
+                height: 20px;
+            }
+
+            .checklist-text {
+                font-size: 0.85rem;
+            }
+
+            .footer-quote {
+                font-size: 1rem;
+            }
+
+            .footer-author {
+                font-size: 0.8rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* ============================================
+           UTILITIES
+        ============================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Noviembre 2024</div>
+            <h1>Primer<br>Carboncillo</h1>
+            <p class="hero-subtitle">Dibujo Académico · Figura Reclinada · Técnica de Carbón</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Sesiones Completadas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Horas Invertidas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="75">0</span>
+                    <span class="stat-label">% Progreso</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- ============================================
+         MÉTRICAS DE PROGRESO
+    ============================================ -->
+    <section class="section" style="background: var(--gris-carbon);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Progreso General</h2>
+                <p class="section-subtitle">Análisis de habilidades y evolución técnica</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card fade-in">
+                    <div class="metric-header">
+                        <span class="metric-title">Tiempo Invertido</span>
+                    </div>
+                    <div class="metric-value">15h</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Primera Obra Carboncillo</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="100"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="metric-header">
+                        <span class="metric-title">Valoración Media</span>
+                    </div>
+                    <div class="metric-value">4.0<span style="font-size: 1.5rem; color: #999;">/5</span></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Nivel Alcanzado</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="metric-header">
+                        <span class="metric-title">Progreso del Proyecto</span>
+                    </div>
+                    <div class="metric-value">3<span style="font-size: 1.5rem; color: #999;">/4</span></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Sesiones Completadas</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card fade-in" style="animation-delay: 0.3s;">
+                <h3 style="color: var(--dorado-clasico); margin-bottom: 25px; font-weight: 400; letter-spacing: 1px;">Habilidades Técnicas Desarrolladas</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <span class="skill-name">Encaje en Escorzo</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
+                            <div class="skill-dot"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Manejo del Carboncillo</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Valores y Contraste</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Volumen y Modelado</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Composición y Fondo</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COMPARADOR ANTES/DESPUÉS
+    ============================================ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Evolución del Proceso</h2>
+                <p class="section-subtitle">Desliza para comparar sesión 1 vs sesión 3</p>
+            </div>
+
+            <div class="comparator fade-in">
+                <div class="comparator-container">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 Final" class="comparator-image">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 Encaje" class="comparator-image comparator-before" id="comparatorBefore">
+                    <div class="comparator-slider" id="comparatorSlider"></div>
+                    <div class="comparator-label before">ENCAJE INICIAL</div>
+                    <div class="comparator-label after">RESULTADO FINAL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALERÍA COMPLETA
+    ============================================ -->
+    <section class="section" style="background: var(--gris-carbon);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Galería Completa</h2>
+                <p class="section-subtitle">Click para ampliar · Evolución completa del proyecto</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" alt="Escultura de referencia">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Modelo de Referencia</div>
+                        <div class="gallery-caption">Figura reclinada · Yeso académico</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" style="animation-delay: 0.1s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 Encaje">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Sesión I - Encaje</div>
+                        <div class="gallery-caption">Estructura inicial · Líneas de construcción</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" style="animation-delay: 0.2s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2 Modelado">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Sesión II - Modelado</div>
+                        <div class="gallery-caption">Desarrollo de valores tonales</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" style="animation-delay: 0.3s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" alt="Sesión 3 Proceso">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Sesión III - Mitad</div>
+                        <div class="gallery-caption">Desarrollo del fondo oscuro</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" style="animation-delay: 0.4s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 Final">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Sesión III - Final</div>
+                        <div class="gallery-caption">Resultado completo</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" style="animation-delay: 0.5s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" alt="Vista completa del trabajo">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Vista Completa</div>
+                        <div class="gallery-caption">Dibujo con modelo</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" style="animation-delay: 0.6s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" alt="Vista alternativa">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Vista Setup</div>
+                        <div class="gallery-caption">Trabajo en contexto</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" style="animation-delay: 0.7s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" alt="Detalle del resultado">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Detalle Final</div>
+                        <div class="gallery-caption">Vista cenital</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" style="animation-delay: 0.8s;">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" alt="Perspectiva final">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Perspectiva Final</div>
+                        <div class="gallery-caption">Vista angular del trabajo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SESIONES DETALLADAS
+    ============================================ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Análisis Crítico por Sesiones</h2>
+                <p class="section-subtitle">Evaluación técnica profesional y constructiva</p>
+            </div>
+
+            <div class="sessions-timeline">
+                <!-- SESIÓN 1 -->
+                <div class="session-card">
+                    <div class="session-header">
+                        <div class="session-number">1</div>
+                        <div class="session-info">
+                            <h3 class="session-title">SESIÓN I · ENCAJE</h3>
+                            <p class="session-date">Primera sesión · 5 horas · Carboncillo y lápiz</p>
+                        </div>
+                        <div class="session-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star half">★</span>
+                            <span class="star">★</span>
+                        </div>
+                    </div>
+
+                    <div class="session-images">
+                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1">
+                            <div class="session-image-badge">ESTRUCTURA</div>
+                        </div>
+                    </div>
+
+                    <div class="session-analysis">
+                        <div class="analysis-header" onclick="toggleAnalysis(this)">
+                            <h3>Análisis Técnico Detallado</h3>
+                            <span class="analysis-toggle">▼</span>
+                        </div>
+                        <div class="analysis-content">
+                            <div class="analysis-grid">
+                                <div class="analysis-item">
+                                    <h4><span class="analysis-icon">✓</span> Fortalezas del Encaje</h4>
+                                    <p>Para una primera aproximación a una pose reclinada con escorzo, el encaje muestra comprensión estructural sólida:</p>
+                                    <ul>
+                                        <li><strong>Líneas de construcción bien pensadas:</strong> Se observa el uso de ejes y líneas guía para establecer la estructura tridimensional</li>
+                                        <li><strong>Proporciones generales correctas:</strong> La relación entre torso y extremidades está bien observada</li>
+                                        <li><strong>Comprensión del escorzo:</strong> Difícil de capturar en poses reclinadas, aquí está razonablemente resuelto</li>
+                                        <li><strong>Planificación compositiva:</strong> El modelo está bien situado en el formato</li>
+                                    </ul>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#Estructura</span>
+                                        <span class="tag">#Proporción</span>
+                                        <span class="tag">#Escorzo</span>
+                                        <span class="tag">#Composición</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item warning">
+                                    <h4><span class="analysis-icon">⚠</span> Áreas de Mejora Estructural</h4>
+                                    <p>Aspectos que requieren refinamiento en el encaje inicial:</p>
+                                    <ul>
+                                        <li><strong>Pierna izquierda (del modelo):</strong> Parece ligeramente corta en proporción al resto del cuerpo. El escorzo la acorta, pero podría ganar 10-15% de longitud</li>
+                                        <li><strong>Brazo derecho apoyado:</strong> El ángulo necesita un ajuste mínimo para que la conexión con el hombro sea más natural</li>
+                                        <li><strong>Algunas líneas auxiliares:</strong> Podrían ser más suaves y exploratorias, menos definitivas en esta fase</li>
+                                        <li><strong>Cabeza y cuello:</strong> La conexión podría estar más claramente definida estructuralmente</li>
+                                    </ul>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#ProporcionalidadExtremidades</span>
+                                        <span class="tag">#ConexionesAnatómicas</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item info">
+                                    <h4><span class="analysis-icon">💡</span> Contexto: Dificultad de la Pose</h4>
+                                    <p>Esta es una pose de alta complejidad para un primer carboncillo. Las figuras reclinadas presentan múltiples desafíos:</p>
+                                    <ul>
+                                        <li>Escorzos pronunciados en piernas y torso</li>
+                                        <li>Cambios de plano complejos en la superficie del cuerpo</li>
+                                        <li>Distribución del peso sobre una superficie horizontal</li>
+                                        <li>Relaciones espaciales no verticales</li>
+                                    </ul>
+                                    <p style="margin-top:10px;">Haber elegido esta pose demuestra ambición y voluntad de enfrentar retos técnicos significativos.</p>
+                                </div>
+
+                                <div class="analysis-item achievement">
+                                    <h4><span class="analysis-icon">🎯</span> Objetivos para Sesión 2</h4>
+                                    <p>Antes de avanzar al modelado, sería recomendable:</p>
+                                    <ul>
+                                        <li>Ajustar sutilmente la longitud de la pierna izquierda</li>
+                                        <li>Verificar ángulos de conexión en articulaciones</li>
+                                        <li>Comenzar a plantear grandes masas tonales</li>
+                                        <li>Identificar la fuente de luz y planificar sombras principales</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SESIÓN 2 -->
+                <div class="session-card">
+                    <div class="session-header">
+                        <div class="session-number">2</div>
+                        <div class="session-info">
+                            <h3 class="session-title">SESIÓN II · MODELADO</h3>
+                            <p class="session-date">Segunda sesión · 5 horas · Desarrollo tonal</p>
+                        </div>
+                        <div class="session-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star">★</span>
+                        </div>
+                    </div>
+
+                    <div class="session-images">
+                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2">
+                            <div class="session-image-badge">VALORES</div>
+                        </div>
+                    </div>
+
+                    <div class="session-analysis">
+                        <div class="analysis-header" onclick="toggleAnalysis(this)">
+                            <h3>Análisis Técnico Detallado</h3>
+                            <span class="analysis-toggle">▼</span>
+                        </div>
+                        <div class="analysis-content">
+                            <div class="analysis-grid">
+                                <div class="analysis-item">
+                                    <h4><span class="analysis-icon">✓</span> Dominio del Carboncillo</h4>
+                                    <p>Progreso excepcional en el manejo del medio blando. Se observa:</p>
+                                    <ul>
+                                        <li><strong>Control tonal sofisticado:</strong> La gradación es suave y controlada, especialmente en el torso y abdomen</li>
+                                        <li><strong>Comprensión del volumen:</strong> Los planos del cuerpo emergen tridimensionalmente de manera convincente</li>
+                                        <li><strong>Preservación de luces:</strong> Las zonas de luz están correctamente reservadas, lo que requiere planificación</li>
+                                        <li><strong>Transiciones sutiles:</strong> Los medios tonos entre luz y sombra muestran sensibilidad</li>
+                                        <li><strong>Anatomía observada:</strong> La caja torácica, abdomen y pelvis están bien modelados estructuralmente</li>
+                                    </ul>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#Volumen</span>
+                                        <span class="tag">#Gradación</span>
+                                        <span class="tag">#ControlMedio</span>
+                                        <span class="tag">#Anatomía</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item">
+                                    <h4><span class="analysis-icon">🏆</span> Logro Técnico: Primera Obra con Carboncillo</h4>
+                                    <p>Para ser el primer trabajo con carboncillo, el nivel de control es notable:</p>
+                                    <ul>
+                                        <li>Evita el problema común de "empastar" el carbón excesivamente</li>
+                                        <li>Las gradaciones no muestran saltos bruscos de valor</li>
+                                        <li>El uso del difumino o papel está bien calibrado</li>
+                                        <li>Se aprecia diferencia entre zonas trabajadas con delicadeza vs zonas de mayor intensidad</li>
+                                    </ul>
+                                </div>
+
+                                <div class="analysis-item warning">
+                                    <h4><span class="analysis-icon">⚠</span> Oportunidades de Desarrollo</h4>
+                                    <p>Aspectos que elevarían el trabajo al siguiente nivel:</p>
+                                    <ul>
+                                        <li><strong>Fondo sin trabajar:</strong> El papel blanco del fondo dificulta valorar correctamente las luces máximas de la figura. Un tono medio en el fondo haría "cantar" las luces</li>
+                                        <li><strong>Bordes selectivos:</strong> Algunos bordes podrían ser más "perdidos" para crear atmósfera y evitar que todo tenga la misma definición</li>
+                                        <li><strong>Pierna en escorzo:</strong> Necesita mayor definición estructural, especialmente en la articulación de la rodilla y el gemelo</li>
+                                        <li><strong>Brazo apoyado:</strong> Podría tener más contraste para diferenciarlo del torso y ganar legibilidad</li>
+                                        <li><strong>Extremidades:</strong> Manos y pies necesitan más atención anatómica en la siguiente sesión</li>
+                                    </ul>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#Fondo</span>
+                                        <span class="tag">#Bordes</span>
+                                        <span class="tag">#Contraste</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item achievement">
+                                    <h4><span class="analysis-icon">🎯</span> Plan para Sesión Final</h4>
+                                    <p>Prioridades para completar la obra:</p>
+                                    <ul>
+                                        <li><strong>Crítico:</strong> Trabajar el fondo con un valor oscuro que sirva de "escenario" a la figura</li>
+                                        <li>Refinar bordes: algunos más perdidos, otros más definidos según importancia</li>
+                                        <li>Añadir acentos oscuros para aumentar el rango tonal completo</li>
+                                        <li>Definir mejor manos, pies y detalles anatómicos menores</li>
+                                        <li>Verificar que la fuente de luz sea consistente en toda la figura</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SESIÓN 3 -->
+                <div class="session-card">
+                    <div class="session-header">
+                        <div class="session-number">3</div>
+                        <div class="session-info">
+                            <h3 class="session-title">SESIÓN III · RESULTADO FINAL</h3>
+                            <p class="session-date">Sesión final · 5 horas · Acabados profesionales</p>
+                        </div>
+                        <div class="session-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star half">★</span>
+                        </div>
+                    </div>
+
+                    <div class="session-images">
+                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" alt="Sesión 3 - Proceso">
+                            <div class="session-image-badge">PROCESO</div>
+                        </div>
+                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 - Final">
+                            <div class="session-image-badge">FINAL</div>
+                        </div>
+                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" alt="Perspectiva">
+                            <div class="session-image-badge">VISTA</div>
+                        </div>
+                    </div>
+
+                    <div class="session-analysis">
+                        <div class="analysis-header" onclick="toggleAnalysis(this)">
+                            <h3>Análisis Crítico Final</h3>
+                            <span class="analysis-toggle">▼</span>
+                        </div>
+                        <div class="analysis-content">
+                            <div class="analysis-grid">
+                                <div class="analysis-item">
+                                    <h4><span class="analysis-icon">🏆</span> Logros Técnicos Excepcionales</h4>
+                                    <p>El resultado final demuestra un salto cualitativo significativo y dominio profesional:</p>
+                                    <ul>
+                                        <li><strong>Fondo dramático trabajado:</strong> El negro profundo del fondo transforma completamente la obra. Las luces ahora brillan con intensidad y la figura emerge del espacio de manera escultórica</li>
+                                        <li><strong>Gama tonal completa:</strong> Se aprovecha todo el rango del carboncillo, desde negros aterciopelados hasta blancos luminosos del papel</li>
+                                        <li><strong>Volumen tridimensional convincente:</strong> La figura tiene peso, masa y ocupa el espacio de manera creíble</li>
+                                        <li><strong>Contraste dramático profesional:</strong> La relación luz/sombra es potente y crea impacto visual inmediato</li>
+                                        <li><strong>Calidad atmosférica:</strong> El fondo oscuro crea profundidad y un ambiente contemplativo</li>
+                                        <li><strong>Texturas diferenciadas:</strong> Se distingue claramente entre la piel del yeso, la base/tela y el fondo</li>
+                                    </ul>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#NivelProfesional</span>
+                                        <span class="tag">#ContrasteDramático</span>
+                                        <span class="tag">#GamaTonalCompleta</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item">
+                                    <h4><span class="analysis-icon">✓</span> Decisiones Compositivas Acertadas</h4>
+                                    <p>Aspectos que demuestran madurez artística:</p>
+                                    <ul>
+                                        <li><strong>Tratamiento del fondo:</strong> El negro no es plano, tiene variaciones sutiles que añaden riqueza visual</li>
+                                        <li><strong>Economía de medios:</strong> No todo está igualmente detallado, hay jerarquía visual (torso más trabajado que extremos)</li>
+                                        <li><strong>Manejo de reflejos:</strong> Los brillos en las zonas más iluminadas están bien observados y colocados</li>
+                                        <li><strong>Integración figura-fondo:</strong> Algunos bordes se pierden sutilmente en el fondo, evitando un "recorte" artificial</li>
+                                    </ul>
+                                </div>
+
+                                <div class="analysis-item achievement">
+                                    <h4><span class="analysis-icon">🌟</span> Hito Artístico</h4>
+                                    <p>Esta obra representa varios logros simultáneos:</p>
+                                    <ul>
+                                        <li><strong>Primera obra de carboncillo con calidad de portfolio</strong></li>
+                                        <li><strong>Pose compleja resuelta exitosamente:</strong> El escorzo está dominado</li>
+                                        <li><strong>Manejo profesional del medio blando:</strong> Control del carboncillo comparable a artistas con más experiencia</li>
+                                        <li><strong>Composición dramática:</strong> El uso del negro como recurso expresivo es efectivo</li>
+                                        <li><strong>Nivel técnico:</strong> Alcanza estándares académicos avanzados</li>
+                                    </ul>
+                                </div>
+
+                                <div class="analysis-item warning">
+                                    <h4><span class="analysis-icon">🔍</span> Refinamientos Menores Posibles</h4>
+                                    <p>Aspectos que, de ajustarse, llevarían la obra de 4.5 a 5 estrellas:</p>
+                                    <ul>
+                                        <li><strong>Pie derecho (del espectador):</strong> Podría tener más definición anatómica. Los dedos y el arco del pie son áreas complejas que beneficiarían de mayor estudio</li>
+                                        <li><strong>Mano apoyada:</strong> Necesita ligeramente más contraste para "leer" mejor. Actualmente se funde un poco con el brazo</li>
+                                        <li><strong>Transiciones en brazo apoyado:</strong> Algunas gradaciones podrían ser aún más sutiles en la zona del bíceps/tríceps</li>
+                                        <li><strong>Borde muslo izquierdo-fondo:</strong> Podría integrarse más orgánicamente, actualmente hay un contraste quizá demasiado duro</li>
+                                        <li><strong>Detalles anatómicos menores:</strong> Articulaciones de dedos de manos/pies podrían estudiarse con más profundidad</li>
+                                    </ul>
+                                    <p style="margin-top:10px;"><em>Importante: Estos son refinamientos muy sutiles en un trabajo ya excelente. No son errores, sino oportunidades de llevar cada detalle al máximo nivel.</em></p>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#Refinamiento</span>
+                                        <span class="tag">#DetalleAnatómico</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-item info">
+                                    <h4><span class="analysis-icon">📊</span> Comparativa con Estándares Académicos</h4>
+                                    <p>Evaluado contra criterios de escuelas de arte clásicas:</p>
+                                    <ul>
+                                        <li><strong>Encaje y proporción:</strong> 85% - Muy sólido con ajustes menores en extremidades</li>
+                                        <li><strong>Valores y contraste:</strong> 95% - Excepcional, gama completa bien aprovechada</li>
+                                        <li><strong>Volumen y modelado:</strong> 90% - Convincente, algunas áreas de refinamiento</li>
+                                        <li><strong>Composición:</strong> 92% - Decisiones maduras, uso efectivo del fondo</li>
+                                        <li><strong>Técnica/Medio:</strong> 88% - Control excelente para primera obra con carboncillo</li>
+                                    </ul>
+                                    <p style="margin-top:10px;"><strong>Valoración global: 90/100</strong> - Nivel avanzado/profesional inicial</p>
+                                </div>
+
+                                <div class="analysis-item achievement">
+                                    <h4><span class="analysis-icon">🎯</span> Próximos Desafíos Recomendados</h4>
+                                    <p>Basándome en las fortalezas demostradas, los siguientes retos lógicos serían:</p>
+                                    <ul>
+                                        <li><strong>Explorar otras poses complejas:</strong> Escorzos desde otros ángulos, contrapostos dinámicos</li>
+                                        <li><strong>Figura completa de pie:</strong> Trabajar relaciones de peso y equilibrio vertical</li>
+                                        <li><strong>Estudios de manos y pies:</strong> Sesiones dedicadas exclusivamente a estas áreas complejas</li>
+                                        <li><strong>Experimentar con iluminación:</strong> Luz lateral, contraluz, fuentes múltiples</li>
+                                        <li><strong>Variar formatos:</strong> Vertical, cuadrado, diferentes proporciones</li>
+                                        <li><strong>Series de apuntes rápidos:</strong> Poses de 20-30 min para agilizar el encaje</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRÓXIMA SESIÓN
+    ============================================ -->
+    <section class="section" style="background: var(--gris-carbon);">
+        <div class="container">
+            <div class="next-session fade-in">
+                <div class="next-session-content">
+                    <h2>Sesión IV - Final</h2>
+                    <p class="countdown">Semana del 26 de Noviembre · Sesión de acabados y refinamiento</p>
+
+                    <div style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 15px; padding: 25px; margin-bottom: 30px; text-align: left;">
+                        <h3 style="color: var(--dorado-clasico); margin-bottom: 15px; font-size: 1.1rem; font-weight: 400;">🎯 Objetivos de la Sesión Final</h3>
+                        <p style="color: #ccc; line-height: 1.8; margin-bottom: 15px;">
+                            Esta última sesión se centrará en llevar la obra de <strong style="color: var(--dorado-clasico);">4.5 estrellas a 5 estrellas</strong> mediante refinamientos técnicos específicos y acabados profesionales.
+                        </p>
+                        <p style="color: #999; font-size: 0.9rem; font-style: italic;">
+                            Duración estimada: 3-4 horas de trabajo concentrado en detalles
+                        </p>
+                    </div>
+
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Pie derecho:</strong> Añadir definición anatómica (dedos, arco plantar, tobillo)</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Mano apoyada:</strong> Incrementar contraste para mejorar legibilidad vs brazo</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Brazo de apoyo:</strong> Suavizar gradaciones en zona bíceps/tríceps</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Borde muslo-fondo:</strong> Integrar más orgánicamente, suavizar contraste duro</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Articulaciones menores:</strong> Estudiar dedos manos/pies con más profundidad</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Revisión general:</strong> Verificar coherencia de luz en toda la figura</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text"><strong>Firma y fijador:</strong> Firmar la obra y aplicar fijador profesional</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(46, 204, 113, 0.1); border-left: 3px solid var(--verde-exito); border-radius: 8px;">
+                        <p style="color: #ccc; font-size: 0.95rem; line-height: 1.7;">
+                            <strong style="color: var(--verde-exito);">💡 Recordatorio:</strong> Trabajar con luz natural o lámpara constante. Tomar foto del resultado final desde múltiples ángulos. Preparar marco/paspartú si se desea exponer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-quote">"El dibujo es la probidad del arte"</p>
+            <p class="footer-author">— Jean-Auguste-Dominique Ingres</p>
+            <div class="footer-bottom">
+                <p>Portfolio Artístico · Primer Carboncillo · Noviembre 2024</p>
+                <p style="margin-top: 10px;">Valoración: 4.0/5 · Nivel: Avanzado · Tiempo invertido: 15 horas</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         LIGHTBOX
+    ============================================ -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-close" onclick="closeLightbox()">×</div>
+        <div class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</div>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        </div>
+        <div class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // ANIMACIÓN DE NÚMEROS EN HERO
+        // ============================================
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-number[data-target]');
+
+            numbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    num.textContent = Math.floor(current);
+                }, 16);
+            });
+        }
+
+        // ============================================
+        // ANIMACIÓN DE PROGRESS BARS
+        // ============================================
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill[data-progress]');
+
+            progressBars.forEach(bar => {
+                const progress = bar.getAttribute('data-progress');
+                setTimeout(() => {
+                    bar.style.width = progress + '%';
+                }, 300);
+            });
+        }
+
+        // ============================================
+        // SCROLL ANIMATIONS
+        // ============================================
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in, .session-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // ============================================
+        // TOGGLE ANALYSIS
+        // ============================================
+        function toggleAnalysis(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.analysis-toggle');
+
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        // ============================================
+        // TOGGLE CHECKLIST
+        // ============================================
+        function toggleCheck(item) {
+            item.classList.toggle('checked');
+        }
+
+        // ============================================
+        // LIGHTBOX
+        // ============================================
+        let currentLightboxIndex = 0;
+        let lightboxImages = [];
+
+        function initLightbox() {
+            const galleryItems = document.querySelectorAll('.gallery-item[data-img], .session-image[data-img]');
+            lightboxImages = Array.from(galleryItems).map(item => item.getAttribute('data-img'));
+
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => openLightbox(index));
+            });
+
+            // Cerrar con ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            });
+
+            // Cerrar al hacer click fuera de la imagen
+            document.getElementById('lightbox').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox') closeLightbox();
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+
+            img.src = lightboxImages[index];
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            currentLightboxIndex += direction;
+
+            if (currentLightboxIndex < 0) {
+                currentLightboxIndex = lightboxImages.length - 1;
+            } else if (currentLightboxIndex >= lightboxImages.length) {
+                currentLightboxIndex = 0;
+            }
+
+            document.getElementById('lightboxImg').src = lightboxImages[currentLightboxIndex];
+        }
+
+        // ============================================
+        // COMPARADOR ANTES/DESPUÉS
+        // ============================================
+        function initComparator() {
+            const slider = document.getElementById('comparatorSlider');
+            const beforeImg = document.getElementById('comparatorBefore');
+            const container = slider.parentElement;
+
+            let isDragging = false;
+
+            function updateComparator(x) {
+                const rect = container.getBoundingClientRect();
+                const pos = ((x - rect.left) / rect.width) * 100;
+                const clampedPos = Math.max(0, Math.min(100, pos));
+
+                slider.style.left = clampedPos + '%';
+                beforeImg.style.clipPath = `inset(0 ${100 - clampedPos}% 0 0)`;
+            }
+
+            slider.addEventListener('mousedown', () => isDragging = true);
+            slider.addEventListener('touchstart', () => isDragging = true);
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) updateComparator(e.clientX);
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) updateComparator(e.touches[0].clientX);
+            });
+
+            document.addEventListener('mouseup', () => isDragging = false);
+            document.addEventListener('touchend', () => isDragging = false);
+
+            // Click directo en el contenedor
+            container.addEventListener('click', (e) => {
+                if (e.target !== slider) updateComparator(e.clientX);
+            });
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        window.addEventListener('load', () => {
+            animateNumbers();
+            animateProgressBars();
+            handleScrollAnimations();
+            initLightbox();
+            initComparator();
+        });
+
+        // Touch gestures para mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (touchEndX < touchStartX - 50) navigateLightbox(1);
+                if (touchEndX > touchStartX + 50) navigateLightbox(-1);
+            }
+        }
+    </script>
+
+</body>
+</html>
