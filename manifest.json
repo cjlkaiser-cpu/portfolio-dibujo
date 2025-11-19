@@ -1,0 +1,27 @@
+{
+  "name": "Portfolio Artístico - Primer Carboncillo",
+  "short_name": "Portfolio Arte",
+  "description": "Dashboard profesional de seguimiento de dibujo académico con carboncillo",
+  "start_url": "/portfolio-dibujo/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#d4af37",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["art", "portfolio", "education"],
+  "lang": "es",
+  "dir": "ltr"
+}

@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Dashboard profesional de seguimiento de dibujo académico con carboncillo">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portfolio Arte">
+    <link rel="manifest" href="manifest.json">
     <title>Portfolio Artístico | Primer Carboncillo</title>
     <style>
         /* ============================================
@@ -357,6 +363,55 @@
         /* ============================================
            GALERÍA INTERACTIVA
         ============================================ */
+        .gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: var(--gris-oscuro);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            color: var(--blanco-hueso);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+            border-color: var(--dorado-claro);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-claro));
+            color: var(--negro-carbon);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .filter-count {
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active .filter-count {
+            opacity: 1;
+        }
+
+        .gallery-item.filtered-out {
+            display: none;
+        }
+
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -475,6 +530,207 @@
         .lightbox-close:hover {
             background: var(--dorado-clasico);
             transform: rotate(90deg);
+        }
+
+        .lightbox-download {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all var(--transition-fast);
+            z-index: 10000;
+        }
+
+        .lightbox-download:hover {
+            background: var(--dorado-clasico);
+            transform: translateY(2px);
+        }
+
+        .lightbox-download svg {
+            display: block;
+        }
+
+        .lightbox-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 140px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all var(--transition-fast);
+            z-index: 10000;
+        }
+
+        .lightbox-fullscreen:hover {
+            background: var(--dorado-clasico);
+            transform: scale(1.1);
+        }
+
+        .lightbox-fullscreen svg {
+            display: block;
+        }
+
+        .lightbox.fullscreen-active .lightbox-fullscreen svg {
+            opacity: 0.8;
+        }
+
+        .lightbox-annotate {
+            position: absolute;
+            top: 20px;
+            right: 200px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all var(--transition-fast);
+            z-index: 10000;
+        }
+
+        .lightbox-annotate:hover {
+            background: var(--dorado-clasico);
+            transform: rotate(15deg);
+        }
+
+        .lightbox-annotate.active {
+            background: var(--dorado-clasico);
+            color: var(--negro-carbon);
+        }
+
+        .lightbox-annotate svg {
+            display: block;
+        }
+
+        .annotations-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .annotations-overlay.active {
+            pointer-events: all;
+            cursor: crosshair;
+        }
+
+        .annotation-marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--dorado-clasico);
+            border: 3px solid white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--negro-carbon);
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            transition: all var(--transition-fast);
+            z-index: 5;
+        }
+
+        .annotation-marker:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.8);
+        }
+
+        .annotation-note {
+            position: absolute;
+            background: rgba(30, 30, 30, 0.95);
+            border: 2px solid var(--dorado-clasico);
+            border-radius: 8px;
+            padding: 12px;
+            min-width: 200px;
+            max-width: 300px;
+            color: var(--blanco-hueso);
+            font-size: 0.9rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            z-index: 10;
+            pointer-events: all;
+        }
+
+        .annotation-note textarea {
+            width: 100%;
+            background: var(--gris-oscuro);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            padding: 8px;
+            color: var(--blanco-hueso);
+            font-size: 0.85rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .annotation-note-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .annotation-note-btn {
+            flex: 1;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .annotation-note-btn.save {
+            background: var(--dorado-clasico);
+            color: var(--negro-carbon);
+        }
+
+        .annotation-note-btn.save:hover {
+            background: var(--dorado-oscuro);
+        }
+
+        .annotation-note-btn.cancel {
+            background: var(--gris-oscuro);
+            color: var(--blanco-hueso);
+        }
+
+        .annotation-note-btn.cancel:hover {
+            background: var(--gris-medio);
+        }
+
+        .annotation-note-btn.delete {
+            background: var(--rojo-critico);
+            color: white;
+        }
+
+        .annotation-note-btn.delete:hover {
+            background: #c0392b;
         }
 
         .lightbox-nav {
@@ -1187,6 +1443,45 @@
                 font-size: 1.2rem;
             }
 
+            .lightbox-close,
+            .lightbox-download,
+            .lightbox-fullscreen,
+            .lightbox-annotate {
+                width: 40px;
+                height: 40px;
+                top: 15px;
+            }
+
+            .lightbox-download {
+                right: 60px;
+            }
+
+            .lightbox-fullscreen {
+                right: 105px;
+            }
+
+            .lightbox-annotate {
+                right: 150px;
+            }
+
+            .lightbox-download svg,
+            .lightbox-fullscreen svg,
+            .lightbox-annotate svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .annotation-marker {
+                width: 25px;
+                height: 25px;
+                font-size: 0.75rem;
+            }
+
+            .annotation-note {
+                max-width: 250px;
+                font-size: 0.85rem;
+            }
+
             .lightbox-prev {
                 left: 10px;
             }
@@ -1856,7 +2151,35 @@
         .mt-40 {
             margin-top: 40px;
         }
+
+        /* ============================================
+           GRÁFICO DE EVOLUCIÓN
+        ============================================ */
+        .evolution-chart-container {
+            background: var(--gris-medio);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .chart-wrapper {
+                height: 300px;
+            }
+
+            .evolution-chart-container {
+                padding: 20px;
+            }
+        }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -2053,6 +2376,17 @@
                     </div>
                 </div>
             </div>
+
+            <!-- GRÁFICO DE EVOLUCIÓN TEMPORAL -->
+            <div class="evolution-chart-container fade-in">
+                <div class="section-header" style="margin-bottom: 10px;">
+                    <h2 class="section-title" style="font-size: 1.8rem;">Evolución Temporal</h2>
+                    <p class="section-subtitle">Progreso de habilidades técnicas a través de las sesiones</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="evolutionChart"></canvas>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -2105,8 +2439,17 @@
                 <p class="section-subtitle">Click para ampliar · Evolución completa del proyecto</p>
             </div>
 
+            <!-- FILTROS DE GALERÍA -->
+            <div class="gallery-filters fade-in">
+                <button class="filter-btn active" data-filter="all">Todas <span class="filter-count">(9)</span></button>
+                <button class="filter-btn" data-filter="modelo">Modelo <span class="filter-count">(1)</span></button>
+                <button class="filter-btn" data-filter="sesion1">Sesión 1 <span class="filter-count">(1)</span></button>
+                <button class="filter-btn" data-filter="sesion2">Sesión 2 <span class="filter-count">(1)</span></button>
+                <button class="filter-btn" data-filter="sesion3">Sesión 3 <span class="filter-count">(6)</span></button>
+            </div>
+
             <div class="gallery-grid">
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" data-category="modelo">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" alt="Escultura de referencia">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Modelo de Referencia</div>
@@ -2114,7 +2457,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" style="animation-delay: 0.1s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" data-category="sesion1" style="animation-delay: 0.1s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 Encaje">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Sesión I - Encaje</div>
@@ -2122,7 +2465,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" style="animation-delay: 0.2s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" data-category="sesion2" style="animation-delay: 0.2s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2 Modelado">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Sesión II - Modelado</div>
@@ -2130,7 +2473,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" style="animation-delay: 0.3s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" data-category="sesion3" style="animation-delay: 0.3s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" alt="Sesión 3 Proceso">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Sesión III - Mitad</div>
@@ -2138,7 +2481,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" style="animation-delay: 0.4s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" data-category="sesion3" style="animation-delay: 0.4s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 Final">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Sesión III - Final</div>
@@ -2146,7 +2489,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" style="animation-delay: 0.5s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" data-category="sesion3" style="animation-delay: 0.5s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" alt="Vista completa del trabajo">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Vista Completa</div>
@@ -2154,7 +2497,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" style="animation-delay: 0.6s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" data-category="sesion3" style="animation-delay: 0.6s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" alt="Vista alternativa">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Vista Setup</div>
@@ -2162,7 +2505,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" style="animation-delay: 0.7s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" data-category="sesion3" style="animation-delay: 0.7s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" alt="Detalle del resultado">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Detalle Final</div>
@@ -2170,7 +2513,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" style="animation-delay: 0.8s;">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" data-category="sesion3" style="animation-delay: 0.8s;">
                     <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" alt="Perspectiva final">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Perspectiva Final</div>
@@ -2731,9 +3074,28 @@
     ============================================ -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-close" onclick="closeLightbox()">×</div>
+        <div class="lightbox-download" onclick="downloadCurrentImage()" title="Descargar imagen">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+        </div>
+        <div class="lightbox-fullscreen" onclick="toggleFullscreen()" title="Pantalla completa">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="fullscreenIcon">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+        </div>
+        <div class="lightbox-annotate" onclick="toggleAnnotationMode()" title="Añadir anotaciones" id="annotateBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+        </div>
         <div class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</div>
-        <div class="lightbox-content">
+        <div class="lightbox-content" id="lightboxContent">
             <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            <div class="annotations-overlay" id="annotationsOverlay"></div>
         </div>
         <div class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</div>
     </div>
@@ -2818,6 +3180,47 @@
         }
 
         // ============================================
+        // FILTROS DE GALERÍA
+        // ============================================
+        function initGalleryFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item[data-category]');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    // Actualizar botón activo
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Filtrar items
+                    galleryItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+
+                        if (filter === 'all' || category === filter) {
+                            item.classList.remove('filtered-out');
+                            item.style.animation = 'none';
+                            setTimeout(() => {
+                                item.style.animation = '';
+                            }, 10);
+                        } else {
+                            item.classList.add('filtered-out');
+                        }
+                    });
+
+                    // Reinitializar lightbox para actualizar el array de imágenes visibles
+                    updateLightboxImages();
+                });
+            });
+        }
+
+        function updateLightboxImages() {
+            const visibleItems = document.querySelectorAll('.gallery-item[data-img]:not(.filtered-out)');
+            lightboxImages = Array.from(visibleItems).map(item => item.getAttribute('data-img'));
+        }
+
+        // ============================================
         // LIGHTBOX
         // ============================================
         let currentLightboxIndex = 0;
@@ -2870,6 +3273,236 @@
             }
 
             document.getElementById('lightboxImg').src = lightboxImages[currentLightboxIndex];
+        }
+
+        function downloadCurrentImage() {
+            const currentImageSrc = lightboxImages[currentLightboxIndex];
+            const filename = currentImageSrc.split('/').pop();
+
+            // Crear un enlace temporal para descargar
+            const link = document.createElement('a');
+            link.href = currentImageSrc;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function toggleFullscreen() {
+            const lightbox = document.getElementById('lightbox');
+
+            if (!document.fullscreenElement) {
+                // Entrar en modo fullscreen
+                if (lightbox.requestFullscreen) {
+                    lightbox.requestFullscreen();
+                } else if (lightbox.webkitRequestFullscreen) { // Safari
+                    lightbox.webkitRequestFullscreen();
+                } else if (lightbox.msRequestFullscreen) { // IE11
+                    lightbox.msRequestFullscreen();
+                }
+                lightbox.classList.add('fullscreen-active');
+            } else {
+                // Salir de modo fullscreen
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { // Safari
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { // IE11
+                    document.msExitFullscreen();
+                }
+                lightbox.classList.remove('fullscreen-active');
+            }
+        }
+
+        // Listener para detectar cuando se sale del fullscreen con ESC
+        document.addEventListener('fullscreenchange', () => {
+            const lightbox = document.getElementById('lightbox');
+            if (!document.fullscreenElement) {
+                lightbox.classList.remove('fullscreen-active');
+            }
+        });
+
+        document.addEventListener('webkitfullscreenchange', () => {
+            const lightbox = document.getElementById('lightbox');
+            if (!document.webkitFullscreenElement) {
+                lightbox.classList.remove('fullscreen-active');
+            }
+        });
+
+        // ============================================
+        // SISTEMA DE ANOTACIONES
+        // ============================================
+        let annotationMode = false;
+        let annotations = {};
+        let annotationCounter = 0;
+
+        function toggleAnnotationMode() {
+            annotationMode = !annotationMode;
+            const overlay = document.getElementById('annotationsOverlay');
+            const btn = document.getElementById('annotateBtn');
+
+            if (annotationMode) {
+                overlay.classList.add('active');
+                btn.classList.add('active');
+                loadAnnotations();
+            } else {
+                overlay.classList.remove('active');
+                btn.classList.remove('active');
+            }
+        }
+
+        function initAnnotationSystem() {
+            const overlay = document.getElementById('annotationsOverlay');
+
+            overlay.addEventListener('click', (e) => {
+                if (!annotationMode) return;
+                if (e.target !== overlay) return;
+
+                const rect = overlay.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+                createAnnotationMarker(x, y);
+            });
+
+            // Cargar anotaciones cuando se abre una imagen
+            const originalOpenLightbox = window.openLightbox;
+            window.openLightbox = function(index) {
+                originalOpenLightbox(index);
+                setTimeout(() => loadAnnotations(), 100);
+            };
+        }
+
+        function createAnnotationMarker(x, y, text = '', id = null) {
+            const overlay = document.getElementById('annotationsOverlay');
+            const currentImage = lightboxImages[currentLightboxIndex];
+
+            if (!id) {
+                annotationCounter++;
+                id = Date.now() + '_' + annotationCounter;
+            }
+
+            // Crear marcador
+            const marker = document.createElement('div');
+            marker.className = 'annotation-marker';
+            marker.style.left = x + '%';
+            marker.style.top = y + '%';
+            marker.textContent = Object.keys(getImageAnnotations(currentImage)).length + 1;
+            marker.dataset.id = id;
+
+            // Mostrar formulario de nota al hacer click
+            marker.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showAnnotationNote(marker, text, id, x, y);
+            });
+
+            overlay.appendChild(marker);
+
+            // Si no hay texto, mostrar formulario inmediatamente
+            if (!text) {
+                showAnnotationNote(marker, '', id, x, y);
+            }
+
+            return { id, x, y, text };
+        }
+
+        function showAnnotationNote(marker, text, id, x, y) {
+            // Eliminar notas existentes
+            document.querySelectorAll('.annotation-note').forEach(n => n.remove());
+
+            const note = document.createElement('div');
+            note.className = 'annotation-note';
+
+            const rect = marker.getBoundingClientRect();
+            note.style.left = (rect.left + 20) + 'px';
+            note.style.top = rect.top + 'px';
+
+            note.innerHTML = `
+                <textarea placeholder="Escribe tu anotación aquí...">${text}</textarea>
+                <div class="annotation-note-buttons">
+                    <button class="annotation-note-btn save">Guardar</button>
+                    <button class="annotation-note-btn cancel">Cancelar</button>
+                    ${text ? '<button class="annotation-note-btn delete">Eliminar</button>' : ''}
+                </div>
+            `;
+
+            document.body.appendChild(note);
+
+            const textarea = note.querySelector('textarea');
+            textarea.focus();
+
+            // Botón guardar
+            note.querySelector('.save').addEventListener('click', () => {
+                const newText = textarea.value.trim();
+                if (newText) {
+                    saveAnnotation(id, x, y, newText);
+                    note.remove();
+                } else {
+                    alert('Por favor, escribe una anotación');
+                }
+            });
+
+            // Botón cancelar
+            note.querySelector('.cancel').addEventListener('click', () => {
+                if (!text) {
+                    // Si es nueva y se cancela, eliminar el marcador
+                    marker.remove();
+                }
+                note.remove();
+            });
+
+            // Botón eliminar
+            if (text) {
+                note.querySelector('.delete').addEventListener('click', () => {
+                    deleteAnnotation(id);
+                    marker.remove();
+                    note.remove();
+                });
+            }
+        }
+
+        function saveAnnotation(id, x, y, text) {
+            const currentImage = lightboxImages[currentLightboxIndex];
+
+            if (!annotations[currentImage]) {
+                annotations[currentImage] = {};
+            }
+
+            annotations[currentImage][id] = { x, y, text };
+            localStorage.setItem('imageAnnotations', JSON.stringify(annotations));
+        }
+
+        function deleteAnnotation(id) {
+            const currentImage = lightboxImages[currentLightboxIndex];
+
+            if (annotations[currentImage]) {
+                delete annotations[currentImage][id];
+                localStorage.setItem('imageAnnotations', JSON.stringify(annotations));
+            }
+        }
+
+        function loadAnnotations() {
+            const overlay = document.getElementById('annotationsOverlay');
+            overlay.innerHTML = '';
+
+            // Cargar desde localStorage
+            const saved = localStorage.getItem('imageAnnotations');
+            if (saved) {
+                annotations = JSON.parse(saved);
+            }
+
+            const currentImage = lightboxImages[currentLightboxIndex];
+            const imageAnnotations = annotations[currentImage];
+
+            if (imageAnnotations) {
+                Object.entries(imageAnnotations).forEach(([id, data]) => {
+                    createAnnotationMarker(data.x, data.y, data.text, id);
+                });
+            }
+        }
+
+        function getImageAnnotations(imageSrc) {
+            return annotations[imageSrc] || {};
         }
 
         // ============================================
@@ -3011,6 +3644,146 @@
         }
 
         // ============================================
+        // GRÁFICO DE EVOLUCIÓN TEMPORAL
+        // ============================================
+        function initEvolutionChart() {
+            const ctx = document.getElementById('evolutionChart');
+            if (!ctx) return;
+
+            const evolutionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Inicial', 'Sesión 1', 'Sesión 2', 'Sesión 3'],
+                    datasets: [
+                        {
+                            label: 'Valores Tonales',
+                            data: [40, 60, 75, 95],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#d4af37',
+                            pointBorderColor: '#1e1e1e',
+                            pointBorderWidth: 2
+                        },
+                        {
+                            label: 'Anatomía',
+                            data: [35, 55, 70, 85],
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#3498db',
+                            pointBorderColor: '#1e1e1e',
+                            pointBorderWidth: 2
+                        },
+                        {
+                            label: 'Composición',
+                            data: [45, 65, 75, 80],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#2ecc71',
+                            pointBorderColor: '#1e1e1e',
+                            pointBorderWidth: 2
+                        },
+                        {
+                            label: 'Técnica',
+                            data: [30, 50, 65, 80],
+                            borderColor: '#e67e22',
+                            backgroundColor: 'rgba(230, 126, 34, 0.1)',
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#e67e22',
+                            pointBorderColor: '#1e1e1e',
+                            pointBorderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                color: '#f5f5f0',
+                                font: {
+                                    size: 13,
+                                    weight: '500'
+                                },
+                                padding: 15,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 30, 30, 0.95)',
+                            titleColor: '#d4af37',
+                            bodyColor: '#f5f5f0',
+                            borderColor: '#d4af37',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '/100';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#999',
+                                font: {
+                                    size: 12
+                                },
+                                stepSize: 20,
+                                callback: function(value) {
+                                    return value;
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)',
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#f5f5f0',
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)',
+                                drawBorder: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================
         // INIT
         // ============================================
         window.addEventListener('load', () => {
@@ -3019,7 +3792,10 @@
             handleScrollAnimations();
             initShareButtons();
             animateCircularProgress();
+            initEvolutionChart();
+            initGalleryFilters();
             initLightbox();
+            initAnnotationSystem();
             initComparator();
         });
 
@@ -3041,6 +3817,21 @@
                 if (touchEndX < touchStartX - 50) navigateLightbox(1);
                 if (touchEndX > touchStartX + 50) navigateLightbox(-1);
             }
+        }
+
+        // ============================================
+        // SERVICE WORKER - PWA
+        // ============================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Error al registrar Service Worker:', error);
+                    });
+            });
         }
     </script>
 
