@@ -1390,6 +1390,455 @@
         }
 
         /* ============================================
+           FLOATING ACTION BUTTONS (FAB)
+        ============================================ */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fab-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-clasico));
+            border: none;
+            box-shadow: var(--shadow-hard);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--negro-profundo);
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .fab-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .fab-button:active {
+            transform: scale(0.95);
+        }
+
+        .fab-tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0,0,0,0.9);
+            color: var(--blanco-hueso);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .fab-button:hover .fab-tooltip {
+            opacity: 1;
+        }
+
+        /* ============================================
+           SHARE MENU
+        ============================================ */
+        .share-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: var(--gris-carbon);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-normal);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .share-menu.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .share-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-normal);
+        }
+
+        .share-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .share-menu h3 {
+            color: var(--dorado-clasico);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .share-btn {
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--dorado-clasico);
+            transform: translateY(-2px);
+        }
+
+        .share-btn-icon {
+            font-size: 2rem;
+        }
+
+        .share-btn-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .share-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .share-close:hover {
+            background: var(--rojo-critico);
+            transform: rotate(90deg);
+        }
+
+        /* ============================================
+           CIRCULAR PROGRESS CHARTS
+        ============================================ */
+        .circular-progress {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress-bg {
+            fill: none;
+            stroke: var(--gris-medio);
+            stroke-width: 8;
+        }
+
+        .circular-progress-fill {
+            fill: none;
+            stroke: var(--dorado-clasico);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.5s ease-out;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+        }
+
+        .circular-progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .circular-progress-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dorado-clasico);
+            display: block;
+        }
+
+        .circular-progress-label {
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* ============================================
+           SIDE BY SIDE COMPARISON
+        ============================================ */
+        .side-by-side {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comparison-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .comparison-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .comparison-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.8);
+            color: var(--dorado-clasico);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           HORIZONTAL TIMELINE (MOBILE)
+        ============================================ */
+        .timeline-horizontal {
+            display: none;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 20px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--dorado-clasico) var(--gris-medio);
+        }
+
+        .timeline-horizontal::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .timeline-horizontal::-webkit-scrollbar-track {
+            background: var(--gris-medio);
+            border-radius: 10px;
+        }
+
+        .timeline-horizontal::-webkit-scrollbar-thumb {
+            background: var(--dorado-clasico);
+            border-radius: 10px;
+        }
+
+        .timeline-track {
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+            min-width: min-content;
+        }
+
+        .timeline-card {
+            min-width: 280px;
+            max-width: 280px;
+            background: var(--gris-carbon);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .timeline-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-card-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-clasico));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--negro-profundo);
+        }
+
+        .timeline-card-title {
+            flex: 1;
+        }
+
+        .timeline-card-title h4 {
+            color: var(--dorado-clasico);
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .timeline-card-title span {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .timeline-card-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .timeline-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .timeline-card-rating {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-card-rating .star {
+            font-size: 1rem;
+        }
+
+        .timeline-card-summary {
+            font-size: 0.85rem;
+            color: #bbb;
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           PRINT STYLES (PDF EXPORT)
+        ============================================ */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .fab-container,
+            .lightbox,
+            .share-menu,
+            .share-overlay,
+            .scroll-indicator,
+            .lightbox-nav,
+            .lightbox-close {
+                display: none !important;
+            }
+
+            .hero {
+                page-break-after: always;
+            }
+
+            .session-card {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+
+            .analysis-content {
+                max-height: none !important;
+            }
+
+            .comparator-slider {
+                display: none;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE - TIMELINE HORIZONTAL
+        ============================================ */
+        @media (max-width: 768px) {
+            .timeline-horizontal {
+                display: block;
+            }
+
+            .sessions-timeline {
+                display: none;
+            }
+
+            .fab-container {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .fab-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .side-by-side {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .circular-progress {
+                width: 130px;
+                height: 130px;
+            }
+        }
+
+        /* ============================================
            UTILITIES
         ============================================ */
         .text-center {
@@ -1552,6 +2001,58 @@
                     </div>
                 </div>
             </div>
+
+            <!-- GRÁFICOS CIRCULARES DE PROGRESO -->
+            <div class="section-header fade-in" style="margin-top: 80px;">
+                <h2 class="section-title">Análisis Visual de Progreso</h2>
+                <p class="section-subtitle">Métricas clave en gráficos circulares animados</p>
+            </div>
+
+            <div class="charts-grid fade-in">
+                <div class="circular-progress" data-progress="75">
+                    <svg width="150" height="150">
+                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
+                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress1"></circle>
+                    </svg>
+                    <div class="circular-progress-text">
+                        <span class="circular-progress-value">75%</span>
+                        <span class="circular-progress-label">Proyecto</span>
+                    </div>
+                </div>
+
+                <div class="circular-progress" data-progress="80">
+                    <svg width="150" height="150">
+                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
+                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress2"></circle>
+                    </svg>
+                    <div class="circular-progress-text">
+                        <span class="circular-progress-value">80%</span>
+                        <span class="circular-progress-label">Nivel</span>
+                    </div>
+                </div>
+
+                <div class="circular-progress" data-progress="95">
+                    <svg width="150" height="150">
+                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
+                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress3"></circle>
+                    </svg>
+                    <div class="circular-progress-text">
+                        <span class="circular-progress-value">95%</span>
+                        <span class="circular-progress-label">Valores</span>
+                    </div>
+                </div>
+
+                <div class="circular-progress" data-progress="85">
+                    <svg width="150" height="150">
+                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
+                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress4"></circle>
+                    </svg>
+                    <div class="circular-progress-text">
+                        <span class="circular-progress-value">85%</span>
+                        <span class="circular-progress-label">Anatomía</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1572,6 +2073,23 @@
                     <div class="comparator-slider" id="comparatorSlider"></div>
                     <div class="comparator-label before">ENCAJE INICIAL</div>
                     <div class="comparator-label after">RESULTADO FINAL</div>
+                </div>
+            </div>
+
+            <!-- COMPARATIVA LADO A LADO -->
+            <div class="section-header fade-in" style="margin-top: 60px;">
+                <h2 class="section-title">Comparativa Lado a Lado</h2>
+                <p class="section-subtitle">Sesión 1 vs Sesión 3 · Apreciación visual directa</p>
+            </div>
+
+            <div class="side-by-side fade-in">
+                <div class="comparison-item">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 - Encaje">
+                    <div class="comparison-badge">SESIÓN 1</div>
+                </div>
+                <div class="comparison-item">
+                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 - Final">
+                    <div class="comparison-badge">SESIÓN 3</div>
                 </div>
             </div>
         </div>
@@ -1671,6 +2189,99 @@
             <div class="section-header fade-in">
                 <h2 class="section-title">Análisis Crítico por Sesiones</h2>
                 <p class="section-subtitle">Evaluación técnica profesional y constructiva</p>
+            </div>
+
+            <!-- TIMELINE HORIZONTAL (SOLO MÓVIL) -->
+            <div class="timeline-horizontal">
+                <div class="timeline-track">
+                    <!-- Card Sesión 1 -->
+                    <div class="timeline-card">
+                        <div class="timeline-card-header">
+                            <div class="timeline-card-number">1</div>
+                            <div class="timeline-card-title">
+                                <h4>SESIÓN I</h4>
+                                <span>5 Nov · 5h</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-image">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1">
+                        </div>
+                        <div class="timeline-card-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="timeline-card-summary">Encaje inicial sólido con proporciones correctas. Primera aproximación a pose reclinada con escorzo.</p>
+                    </div>
+
+                    <!-- Card Sesión 2 -->
+                    <div class="timeline-card">
+                        <div class="timeline-card-header">
+                            <div class="timeline-card-number">2</div>
+                            <div class="timeline-card-title">
+                                <h4>SESIÓN II</h4>
+                                <span>12 Nov · 5h</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-image">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2">
+                        </div>
+                        <div class="timeline-card-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="timeline-card-summary">Excelente progreso en valores tonales. Dominio del carboncillo con gradaciones suaves y control sofisticado.</p>
+                    </div>
+
+                    <!-- Card Sesión 3 -->
+                    <div class="timeline-card">
+                        <div class="timeline-card-header">
+                            <div class="timeline-card-number">3</div>
+                            <div class="timeline-card-title">
+                                <h4>SESIÓN III</h4>
+                                <span>19 Nov · 5h</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-image">
+                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3">
+                        </div>
+                        <div class="timeline-card-rating">
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                            <span class="star active">★</span>
+                        </div>
+                        <p class="timeline-card-summary">Resultado excepcional. Fondo dramático, gama tonal completa y volumen tridimensional convincente. Nivel profesional.</p>
+                    </div>
+
+                    <!-- Card Sesión 4 (Próxima) -->
+                    <div class="timeline-card" style="opacity: 0.6;">
+                        <div class="timeline-card-header">
+                            <div class="timeline-card-number">4</div>
+                            <div class="timeline-card-title">
+                                <h4>SESIÓN IV</h4>
+                                <span>26 Nov · Próxima</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-image" style="background: linear-gradient(135deg, var(--gris-carbon), var(--gris-medio)); display: flex; align-items: center; justify-content: center; color: var(--dorado-clasico); font-size: 3rem;">
+                            🎯
+                        </div>
+                        <div class="timeline-card-rating">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="timeline-card-summary">Sesión final de refinamiento. Objetivo: alcanzar 5 estrellas con acabados profesionales y detalles anatómicos.</p>
+                    </div>
+                </div>
             </div>
 
             <div class="sessions-timeline">
@@ -2063,6 +2674,59 @@
     </footer>
 
     <!-- ============================================
+         FLOATING ACTION BUTTONS
+    ============================================ -->
+    <div class="fab-container">
+        <button class="fab-button" onclick="exportToPDF()" aria-label="Exportar a PDF">
+            <span class="fab-tooltip">Exportar a PDF</span>
+            📄
+        </button>
+        <button class="fab-button" onclick="toggleShareMenu()" aria-label="Compartir">
+            <span class="fab-tooltip">Compartir</span>
+            📤
+        </button>
+        <button class="fab-button" onclick="scrollToTop()" aria-label="Volver arriba">
+            <span class="fab-tooltip">Volver arriba</span>
+            ⬆️
+        </button>
+    </div>
+
+    <!-- ============================================
+         SHARE MENU
+    ============================================ -->
+    <div class="share-overlay" id="shareOverlay" onclick="toggleShareMenu()"></div>
+    <div class="share-menu" id="shareMenu">
+        <button class="share-close" onclick="toggleShareMenu()">×</button>
+        <h3>Compartir Portfolio</h3>
+        <div class="share-buttons">
+            <a href="#" class="share-btn" id="shareWhatsApp">
+                <span class="share-btn-icon">📱</span>
+                <span class="share-btn-label">WhatsApp</span>
+            </a>
+            <a href="#" class="share-btn" id="shareTwitter">
+                <span class="share-btn-icon">🐦</span>
+                <span class="share-btn-label">Twitter</span>
+            </a>
+            <a href="#" class="share-btn" id="shareFacebook">
+                <span class="share-btn-icon">📘</span>
+                <span class="share-btn-label">Facebook</span>
+            </a>
+            <a href="#" class="share-btn" id="shareLinkedIn">
+                <span class="share-btn-icon">💼</span>
+                <span class="share-btn-label">LinkedIn</span>
+            </a>
+            <a href="#" class="share-btn" id="shareEmail">
+                <span class="share-btn-icon">✉️</span>
+                <span class="share-btn-label">Email</span>
+            </a>
+            <button class="share-btn" onclick="copyLink()">
+                <span class="share-btn-icon">🔗</span>
+                <span class="share-btn-label">Copiar Link</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
          LIGHTBOX
     ============================================ -->
     <div class="lightbox" id="lightbox">
@@ -2248,12 +2912,113 @@
         }
 
         // ============================================
+        // EXPORTAR A PDF
+        // ============================================
+        function exportToPDF() {
+            // Expandir todos los análisis antes de imprimir
+            document.querySelectorAll('.analysis-content').forEach(content => {
+                content.classList.add('open');
+            });
+
+            // Pequeño delay para que se expandan
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+
+        // ============================================
+        // COMPARTIR EN REDES
+        // ============================================
+        function toggleShareMenu() {
+            const menu = document.getElementById('shareMenu');
+            const overlay = document.getElementById('shareOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function initShareButtons() {
+            const pageURL = encodeURIComponent(window.location.href);
+            const pageTitle = encodeURIComponent('Portfolio Artístico - Primer Carboncillo');
+            const pageDescription = encodeURIComponent('Dashboard profesional de seguimiento de dibujo académico con carboncillo');
+
+            // WhatsApp
+            document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${pageTitle}%20${pageURL}`;
+
+            // Twitter
+            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${pageTitle}&url=${pageURL}`;
+
+            // Facebook
+            document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${pageURL}`;
+
+            // LinkedIn
+            document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageURL}`;
+
+            // Email
+            document.getElementById('shareEmail').href = `mailto:?subject=${pageTitle}&body=${pageDescription}%0A%0A${pageURL}`;
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const btn = event.target.closest('.share-btn');
+                const originalText = btn.querySelector('.share-btn-label').textContent;
+                btn.querySelector('.share-btn-label').textContent = '¡Copiado!';
+                btn.style.background = 'rgba(46, 204, 113, 0.2)';
+                btn.style.borderColor = '#2ecc71';
+
+                setTimeout(() => {
+                    btn.querySelector('.share-btn-label').textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            });
+        }
+
+        // ============================================
+        // SCROLL TO TOP
+        // ============================================
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // ============================================
+        // CIRCULAR PROGRESS CHARTS
+        // ============================================
+        function animateCircularProgress() {
+            const circles = document.querySelectorAll('.circular-progress');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const circle = entry.target;
+                        const progressFill = circle.querySelector('.circular-progress-fill');
+                        const percentage = parseInt(circle.getAttribute('data-progress'));
+                        const circumference = 2 * Math.PI * 70; // radius = 70
+                        const offset = circumference - (percentage / 100) * circumference;
+
+                        setTimeout(() => {
+                            progressFill.style.strokeDashoffset = offset;
+                        }, 100);
+
+                        observer.unobserve(circle);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            circles.forEach(circle => observer.observe(circle));
+        }
+
+        // ============================================
         // INIT
         // ============================================
         window.addEventListener('load', () => {
             animateNumbers();
             animateProgressBars();
             handleScrollAnimations();
+            initShareButtons();
+            animateCircularProgress();
             initLightbox();
             initComparator();
         });
