@@ -1319,3 +1319,119 @@ footer {
     font-weight: 500;
     font-size: 0.9rem;
 }
+
+/* ============================================
+   SECCIÓN OBRAS/PROYECTOS (index.html)
+============================================ */
+.obras-section {
+    padding: 80px 0;
+    background: var(--negro-profundo);
+}
+
+.obras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.obra-card {
+    background: linear-gradient(135deg, var(--gris-carbon) 0%, var(--gris-antracita) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.obra-card.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.obra-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hard);
+    border-color: var(--dorado-clasico);
+}
+
+.obra-thumbnail {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+}
+
+.obra-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all var(--transition-slow);
+}
+
+.obra-card:hover .obra-thumbnail img {
+    transform: scale(1.1);
+}
+
+.obra-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.obra-badge.completado {
+    background: rgba(46, 204, 113, 0.9);
+    color: var(--negro-profundo);
+}
+
+.obra-badge.en-progreso {
+    background: rgba(230, 126, 34, 0.9);
+    color: var(--negro-profundo);
+}
+
+.obra-info {
+    padding: 30px;
+}
+
+.obra-titulo {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--dorado-clasico);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.obra-fecha {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.obra-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--dorado-clasico);
+    color: var(--dorado-clasico);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all var(--transition-normal);
+    font-size: 0.9rem;
+}
+
+.obra-btn:hover {
+    background: var(--dorado-clasico);
+    color: var(--negro-profundo);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
