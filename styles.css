@@ -1656,3 +1656,60 @@ footer {
         max-width: 280px;
     }
 }
+
+/* ============================================
+   COMPARATIVA LADO A LADO
+============================================ */
+.side-by-side {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.comparison-item {
+    position: relative;
+    aspect-ratio: 3/4;
+    max-height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+    transition: all var(--transition-normal);
+}
+
+.comparison-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hard);
+}
+
+.comparison-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.comparison-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: rgba(212, 175, 55, 0.95);
+    color: var(--negro-profundo);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+    .side-by-side {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .comparison-item {
+        max-height: 400px;
+    }
+}
