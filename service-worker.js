@@ -1,8 +1,13 @@
-const CACHE_NAME = 'portfolio-arte-v1';
+const CACHE_NAME = 'portfolio-arte-v2';
 const urlsToCache = [
   '/portfolio-dibujo/',
   '/portfolio-dibujo/index.html',
-  'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js'
+  '/portfolio-dibujo/obra-lapiz.html',
+  '/portfolio-dibujo/obra-carboncillo.html',
+  'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js',
+  '/portfolio-dibujo/Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/Final.jpeg',
+  '/portfolio-dibujo/Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/Modeloreferencia.jpeg',
+  '/portfolio-dibujo/Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9642.jpeg'
 ];
 
 // Instalación del Service Worker

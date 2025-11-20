@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Estudios de dibujo académico 2024-2025 - Proyectos con lápiz y carboncillo">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portfolio Arte">
+    <link rel="manifest" href="manifest.json">
+    <title>Estudios Dibujo 24–25 | Carlos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Estudios<br>Dibujo 24–25</h1>
+            <p class="hero-subtitle">Dibujo Académico · Técnicas Tradicionales</p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="6">0</span>
+                    <span class="stat-label">Sesiones</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="30">0</span>
+                    <span class="stat-label">Horas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2">0</span>
+                    <span class="stat-label">Proyectos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            ↓ Explora los proyectos
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROYECTOS
+    ============================================ -->
+    <section class="obras-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Proyectos</h2>
+                <p class="section-subtitle">Referencia del Modelo · Objetivo a Dibujar</p>
+            </div>
+
+            <div class="obras-grid">
+                <!-- PROYECTO I: LÁPIZ -->
+                <div class="obra-card fade-in">
+                    <div class="obra-thumbnail">
+                        <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9642.jpeg" alt="Referencia Torso - Proyecto Lápiz">
+                        <span class="obra-badge completado">✓ COMPLETADO</span>
+                    </div>
+                    <div class="obra-info">
+                        <h3 class="obra-titulo">Proyecto I · Torso en Lápiz</h3>
+                        <p class="obra-fecha">Octubre 2024 · 3 sesiones · 15 horas</p>
+                        <a href="obra-lapiz.html" class="obra-btn">Ver Proceso</a>
+                    </div>
+                </div>
+
+                <!-- PROYECTO II: CARBONCILLO -->
+                <div class="obra-card fade-in">
+                    <div class="obra-thumbnail">
+                        <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" alt="Referencia Figura - Proyecto Carboncillo">
+                        <span class="obra-badge en-progreso">⏳ EN PROGRESO</span>
+                    </div>
+                    <div class="obra-info">
+                        <h3 class="obra-titulo">Proyecto II · Figura en Carboncillo</h3>
+                        <p class="obra-fecha">Noviembre 2024 · 3 sesiones · 15 horas</p>
+                        <a href="obra-carboncillo.html" class="obra-btn">Ver Proceso</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRÓXIMA SESIÓN -->
+            <div style="text-align: center; margin-top: 80px; padding: 40px; background: rgba(212, 175, 55, 0.05); border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.2);">
+                <h3 style="font-size: 1.5rem; color: var(--dorado-clasico); margin-bottom: 15px;">📅 Próxima Sesión</h3>
+                <p style="font-size: 1.2rem; color: var(--blanco-hueso); margin-bottom: 10px; font-weight: 600;">26 de Noviembre, 2024</p>
+                <p style="font-size: 0.95rem; color: #999;">Continuación Proyecto Carboncillo · Sesión IV</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <p>Estudios Dibujo 24–25</p>
+            <p>Actualizado: Noviembre 2024</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // Animación de números en hero
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-number[data-target]');
+
+            numbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    num.textContent = Math.floor(current);
+                }, 16);
+            });
+        }
+
+        // Ejecutar al cargar
+        window.addEventListener('load', () => {
+            animateNumbers();
+        });
+
+        // Smooth scroll para el indicador
+        document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+            document.querySelector('.obras-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>

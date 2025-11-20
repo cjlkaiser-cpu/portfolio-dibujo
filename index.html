@@ -3,13 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="description" content="Dashboard profesional de seguimiento de dibujo académico con carboncillo">
-    <meta name="theme-color" content="#d4af37">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Portfolio Arte">
-    <link rel="manifest" href="manifest.json">
-    <title>Portfolio Artístico | Primer Carboncillo</title>
+    <title>Portfolio Artístico | Seguimiento Profesional</title>
     <style>
         /* ============================================
            VARIABLES CSS
@@ -25,7 +19,6 @@
             --verde-exito: #2ecc71;
             --naranja-atencion: #e67e22;
             --rojo-critico: #e74c3c;
-            --azul-info: #3498db;
 
             --shadow-soft: 0 4px 6px rgba(0,0,0,0.3);
             --shadow-medium: 0 10px 30px rgba(0,0,0,0.5);
@@ -363,55 +356,6 @@
         /* ============================================
            GALERÍA INTERACTIVA
         ============================================ */
-        .gallery-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 40px;
-        }
-
-        .filter-btn {
-            padding: 12px 24px;
-            background: var(--gris-oscuro);
-            border: 2px solid transparent;
-            border-radius: 30px;
-            color: var(--blanco-hueso);
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-normal);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .filter-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
-            border-color: var(--dorado-claro);
-        }
-
-        .filter-btn.active {
-            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-claro));
-            color: var(--negro-carbon);
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-        }
-
-        .filter-count {
-            opacity: 0.7;
-            font-size: 0.85rem;
-        }
-
-        .filter-btn.active .filter-count {
-            opacity: 1;
-        }
-
-        .gallery-item.filtered-out {
-            display: none;
-        }
-
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -524,213 +468,11 @@
             font-size: 1.5rem;
             color: white;
             transition: all var(--transition-fast);
-            z-index: 10000;
         }
 
         .lightbox-close:hover {
             background: var(--dorado-clasico);
             transform: rotate(90deg);
-        }
-
-        .lightbox-download {
-            position: absolute;
-            top: 20px;
-            right: 80px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: white;
-            transition: all var(--transition-fast);
-            z-index: 10000;
-        }
-
-        .lightbox-download:hover {
-            background: var(--dorado-clasico);
-            transform: translateY(2px);
-        }
-
-        .lightbox-download svg {
-            display: block;
-        }
-
-        .lightbox-fullscreen {
-            position: absolute;
-            top: 20px;
-            right: 140px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: white;
-            transition: all var(--transition-fast);
-            z-index: 10000;
-        }
-
-        .lightbox-fullscreen:hover {
-            background: var(--dorado-clasico);
-            transform: scale(1.1);
-        }
-
-        .lightbox-fullscreen svg {
-            display: block;
-        }
-
-        .lightbox.fullscreen-active .lightbox-fullscreen svg {
-            opacity: 0.8;
-        }
-
-        .lightbox-annotate {
-            position: absolute;
-            top: 20px;
-            right: 200px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: white;
-            transition: all var(--transition-fast);
-            z-index: 10000;
-        }
-
-        .lightbox-annotate:hover {
-            background: var(--dorado-clasico);
-            transform: rotate(15deg);
-        }
-
-        .lightbox-annotate.active {
-            background: var(--dorado-clasico);
-            color: var(--negro-carbon);
-        }
-
-        .lightbox-annotate svg {
-            display: block;
-        }
-
-        .annotations-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        .annotations-overlay.active {
-            pointer-events: all;
-            cursor: crosshair;
-        }
-
-        .annotation-marker {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background: var(--dorado-clasico);
-            border: 3px solid white;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--negro-carbon);
-            font-weight: bold;
-            font-size: 0.85rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-            transition: all var(--transition-fast);
-            z-index: 5;
-        }
-
-        .annotation-marker:hover {
-            transform: translate(-50%, -50%) scale(1.2);
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.8);
-        }
-
-        .annotation-note {
-            position: absolute;
-            background: rgba(30, 30, 30, 0.95);
-            border: 2px solid var(--dorado-clasico);
-            border-radius: 8px;
-            padding: 12px;
-            min-width: 200px;
-            max-width: 300px;
-            color: var(--blanco-hueso);
-            font-size: 0.9rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
-            z-index: 10;
-            pointer-events: all;
-        }
-
-        .annotation-note textarea {
-            width: 100%;
-            background: var(--gris-oscuro);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 4px;
-            padding: 8px;
-            color: var(--blanco-hueso);
-            font-size: 0.85rem;
-            font-family: inherit;
-            resize: vertical;
-            min-height: 60px;
-        }
-
-        .annotation-note-buttons {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .annotation-note-btn {
-            flex: 1;
-            padding: 6px 12px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all var(--transition-fast);
-        }
-
-        .annotation-note-btn.save {
-            background: var(--dorado-clasico);
-            color: var(--negro-carbon);
-        }
-
-        .annotation-note-btn.save:hover {
-            background: var(--dorado-oscuro);
-        }
-
-        .annotation-note-btn.cancel {
-            background: var(--gris-oscuro);
-            color: var(--blanco-hueso);
-        }
-
-        .annotation-note-btn.cancel:hover {
-            background: var(--gris-medio);
-        }
-
-        .annotation-note-btn.delete {
-            background: var(--rojo-critico);
-            color: white;
-        }
-
-        .annotation-note-btn.delete:hover {
-            background: #c0392b;
         }
 
         .lightbox-nav {
@@ -866,18 +608,12 @@
             font-size: 1.5rem;
             color: #333;
             transition: all var(--transition-fast);
+            cursor: pointer;
         }
 
         .star.active {
             color: var(--dorado-clasico);
             filter: drop-shadow(0 0 5px var(--dorado-clasico));
-        }
-
-        .star.half {
-            background: linear-gradient(90deg, var(--dorado-clasico) 50%, #333 50%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .session-images {
@@ -955,7 +691,7 @@
         }
 
         .analysis-content.open {
-            max-height: 3000px;
+            max-height: 2000px;
         }
 
         .analysis-grid {
@@ -978,14 +714,6 @@
             border-left-color: var(--rojo-critico);
         }
 
-        .analysis-item.achievement {
-            border-left-color: var(--dorado-clasico);
-        }
-
-        .analysis-item.info {
-            border-left-color: var(--azul-info);
-        }
-
         .analysis-item h4 {
             font-size: 1rem;
             color: var(--blanco-hueso);
@@ -1003,17 +731,6 @@
             color: #bbb;
             line-height: 1.7;
             font-size: 0.95rem;
-        }
-
-        .analysis-item ul {
-            margin-top: 10px;
-            margin-left: 20px;
-            color: #bbb;
-        }
-
-        .analysis-item li {
-            margin-bottom: 8px;
-            line-height: 1.6;
         }
 
         .analysis-tags {
@@ -1041,7 +758,7 @@
             width: 100%;
             max-width: 800px;
             margin: 0 auto;
-            aspect-ratio: 4/3;
+            aspect-ratio: 3/4;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: var(--shadow-hard);
@@ -1199,7 +916,6 @@
             align-items: center;
             justify-content: center;
             transition: all var(--transition-fast);
-            flex-shrink: 0;
         }
 
         .checklist-item.checked .checkbox {
@@ -1287,21 +1003,12 @@
                 height: 100svh;
             }
 
-            .hero-badge {
-                font-size: 0.7rem;
-                padding: 7px 18px;
-            }
-
             .hero-stats {
                 gap: 25px;
             }
 
             .stat-number {
                 font-size: 2.5rem;
-            }
-
-            .stat-label {
-                font-size: 0.75rem;
             }
 
             .section {
@@ -1312,21 +1019,8 @@
                 margin-bottom: 40px;
             }
 
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .section-subtitle {
-                font-size: 0.9rem;
-            }
-
             .metrics-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .metric-card {
-                padding: 25px;
             }
 
             .gallery-grid {
@@ -1336,150 +1030,29 @@
 
             .session-card {
                 padding: 25px;
-                margin-bottom: 30px;
             }
 
             .session-header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 15px;
-            }
-
-            .session-number {
-                width: 50px;
-                height: 50px;
-                font-size: 1.3rem;
-            }
-
-            .session-title {
-                font-size: 1.5rem;
-            }
-
-            .session-date {
-                font-size: 0.85rem;
-            }
-
-            .session-rating {
-                gap: 6px;
-            }
-
-            .star {
-                font-size: 1.3rem;
             }
 
             .session-images {
                 grid-template-columns: 1fr;
             }
 
-            .analysis-header h3 {
-                font-size: 1.1rem;
-            }
-
-            .analysis-item {
-                padding: 18px;
-            }
-
-            .analysis-item h4 {
-                font-size: 0.95rem;
-            }
-
-            .analysis-item p,
-            .analysis-item li {
-                font-size: 0.9rem;
-            }
-
-            .tag {
-                font-size: 0.7rem;
-                padding: 4px 10px;
-            }
-
             .comparator {
-                aspect-ratio: 4/3;
-            }
-
-            .comparator-label {
-                font-size: 0.75rem;
-                padding: 8px 15px;
-                bottom: 15px;
-            }
-
-            .comparator-label.before {
-                left: 15px;
-            }
-
-            .comparator-label.after {
-                right: 15px;
+                aspect-ratio: 2/3;
             }
 
             .next-session {
                 padding: 35px 25px;
             }
 
-            .next-session h2 {
-                font-size: 1.6rem;
-            }
-
-            .countdown {
-                font-size: 1rem;
-            }
-
-            .checklist-item {
-                padding: 12px 15px;
-                font-size: 0.9rem;
-            }
-
-            .checkbox {
-                width: 22px;
-                height: 22px;
-            }
-
-            .checklist-text {
-                font-size: 0.9rem;
-            }
-
             .lightbox-nav {
                 width: 40px;
                 height: 40px;
                 font-size: 1.2rem;
-            }
-
-            .lightbox-close,
-            .lightbox-download,
-            .lightbox-fullscreen,
-            .lightbox-annotate {
-                width: 40px;
-                height: 40px;
-                top: 15px;
-            }
-
-            .lightbox-download {
-                right: 60px;
-            }
-
-            .lightbox-fullscreen {
-                right: 105px;
-            }
-
-            .lightbox-annotate {
-                right: 150px;
-            }
-
-            .lightbox-download svg,
-            .lightbox-fullscreen svg,
-            .lightbox-annotate svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .annotation-marker {
-                width: 25px;
-                height: 25px;
-                font-size: 0.75rem;
-            }
-
-            .annotation-note {
-                max-width: 250px;
-                font-size: 0.85rem;
             }
 
             .lightbox-prev {
@@ -1496,18 +1069,6 @@
                 width: 40px;
                 height: 40px;
             }
-
-            .footer-quote {
-                font-size: 1.1rem;
-            }
-
-            .footer-author {
-                font-size: 0.85rem;
-            }
-
-            .footer-bottom {
-                font-size: 0.75rem;
-            }
         }
 
         @media (max-width: 480px) {
@@ -1516,22 +1077,8 @@
                 padding: 6px 15px;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 0.95rem;
-            }
-
             .hero-stats {
                 gap: 20px;
-                flex-direction: row;
-            }
-
-            .stat-item {
-                flex: 1;
-                min-width: 90px;
             }
 
             .stat-number {
@@ -1542,594 +1089,23 @@
                 font-size: 0.7rem;
             }
 
-            .section {
-                padding: 50px 0;
-            }
-
-            .section-title {
-                font-size: 1.6rem;
-            }
-
-            .section-subtitle {
-                font-size: 0.85rem;
-            }
-
-            .metric-card {
-                padding: 20px;
-            }
-
-            .metric-value {
-                font-size: 2rem;
-            }
-
-            .session-card {
-                padding: 20px;
-                border-radius: 20px;
-            }
-
             .session-number {
-                width: 45px;
-                height: 45px;
-                font-size: 1.1rem;
-            }
-
-            .session-title {
-                font-size: 1.3rem;
-            }
-
-            .session-date {
-                font-size: 0.8rem;
-            }
-
-            .star {
-                font-size: 1.2rem;
-            }
-
-            .session-image-badge {
-                font-size: 0.65rem;
-                padding: 4px 10px;
-            }
-
-            .analysis-header h3 {
-                font-size: 1rem;
-            }
-
-            .analysis-item {
-                padding: 15px;
-            }
-
-            .analysis-item h4 {
-                font-size: 0.9rem;
-            }
-
-            .analysis-item p,
-            .analysis-item li {
-                font-size: 0.85rem;
-            }
-
-            .analysis-icon {
-                font-size: 1rem;
-            }
-
-            .tag {
-                font-size: 0.65rem;
-                padding: 4px 8px;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .comparator {
-                border-radius: 15px;
-            }
-
-            .comparator-slider::before {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-
-            .comparator-label {
-                font-size: 0.7rem;
-                padding: 6px 12px;
-                bottom: 12px;
-            }
-
-            .comparator-label.before {
-                left: 12px;
-            }
-
-            .comparator-label.after {
-                right: 12px;
-            }
-
-            .next-session {
-                padding: 30px 20px;
-                border-radius: 20px;
-            }
-
-            .next-session h2 {
-                font-size: 1.4rem;
-            }
-
-            .countdown {
-                font-size: 0.95rem;
-            }
-
-            .checklist-item {
-                padding: 10px 12px;
-            }
-
-            .checkbox {
-                width: 20px;
-                height: 20px;
-            }
-
-            .checklist-text {
-                font-size: 0.85rem;
-            }
-
-            .footer-quote {
-                font-size: 1rem;
-            }
-
-            .footer-author {
-                font-size: 0.8rem;
-            }
-
-            .footer-bottom {
-                font-size: 0.7rem;
-            }
-        }
-
-        /* ============================================
-           FLOATING ACTION BUTTONS (FAB)
-        ============================================ */
-        .fab-container {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .fab-button {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-clasico));
-            border: none;
-            box-shadow: var(--shadow-hard);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--negro-profundo);
-            transition: all var(--transition-normal);
-            position: relative;
-        }
-
-        .fab-button:hover {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
-        }
-
-        .fab-button:active {
-            transform: scale(0.95);
-        }
-
-        .fab-tooltip {
-            position: absolute;
-            right: 70px;
-            background: rgba(0,0,0,0.9);
-            color: var(--blanco-hueso);
-            padding: 8px 15px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity var(--transition-fast);
-        }
-
-        .fab-button:hover .fab-tooltip {
-            opacity: 1;
-        }
-
-        /* ============================================
-           SHARE MENU
-        ============================================ */
-        .share-menu {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.8);
-            background: var(--gris-carbon);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 20px;
-            padding: 30px;
-            z-index: 10000;
-            opacity: 0;
-            pointer-events: none;
-            transition: all var(--transition-normal);
-            max-width: 400px;
-            width: 90%;
-        }
-
-        .share-menu.active {
-            opacity: 1;
-            pointer-events: all;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .share-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.8);
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity var(--transition-normal);
-        }
-
-        .share-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .share-menu h3 {
-            color: var(--dorado-clasico);
-            margin-bottom: 20px;
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 400;
-        }
-
-        .share-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .share-btn {
-            padding: 15px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 12px;
-            background: rgba(255,255,255,0.05);
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            text-align: center;
-            color: var(--blanco-hueso);
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .share-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--dorado-clasico);
-            transform: translateY(-2px);
-        }
-
-        .share-btn-icon {
-            font-size: 2rem;
-        }
-
-        .share-btn-label {
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .share-close {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all var(--transition-fast);
-        }
-
-        .share-close:hover {
-            background: var(--rojo-critico);
-            transform: rotate(90deg);
-        }
-
-        /* ============================================
-           CIRCULAR PROGRESS CHARTS
-        ============================================ */
-        .circular-progress {
-            width: 150px;
-            height: 150px;
-            position: relative;
-            margin: 0 auto;
-        }
-
-        .circular-progress svg {
-            transform: rotate(-90deg);
-        }
-
-        .circular-progress-bg {
-            fill: none;
-            stroke: var(--gris-medio);
-            stroke-width: 8;
-        }
-
-        .circular-progress-fill {
-            fill: none;
-            stroke: var(--dorado-clasico);
-            stroke-width: 8;
-            stroke-linecap: round;
-            stroke-dasharray: 440;
-            stroke-dashoffset: 440;
-            transition: stroke-dashoffset 1.5s ease-out;
-            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
-        }
-
-        .circular-progress-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-        }
-
-        .circular-progress-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--dorado-clasico);
-            display: block;
-        }
-
-        .circular-progress-label {
-            font-size: 0.85rem;
-            color: #999;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        /* ============================================
-           SIDE BY SIDE COMPARISON
-        ============================================ */
-        .side-by-side {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .comparison-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            aspect-ratio: 3/4;
-        }
-
-        .comparison-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .comparison-badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(0,0,0,0.8);
-            color: var(--dorado-clasico);
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        /* ============================================
-           HORIZONTAL TIMELINE (MOBILE)
-        ============================================ */
-        .timeline-horizontal {
-            display: none;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 20px 0;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-            scrollbar-color: var(--dorado-clasico) var(--gris-medio);
-        }
-
-        .timeline-horizontal::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .timeline-horizontal::-webkit-scrollbar-track {
-            background: var(--gris-medio);
-            border-radius: 10px;
-        }
-
-        .timeline-horizontal::-webkit-scrollbar-thumb {
-            background: var(--dorado-clasico);
-            border-radius: 10px;
-        }
-
-        .timeline-track {
-            display: flex;
-            gap: 20px;
-            padding: 0 20px;
-            min-width: min-content;
-        }
-
-        .timeline-card {
-            min-width: 280px;
-            max-width: 280px;
-            background: var(--gris-carbon);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 15px;
-            padding: 20px;
-            flex-shrink: 0;
-        }
-
-        .timeline-card-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .timeline-card-number {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--dorado-oscuro), var(--dorado-clasico));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--negro-profundo);
-        }
-
-        .timeline-card-title {
-            flex: 1;
-        }
-
-        .timeline-card-title h4 {
-            color: var(--dorado-clasico);
-            font-size: 1rem;
-            margin-bottom: 3px;
-        }
-
-        .timeline-card-title span {
-            font-size: 0.75rem;
-            color: #999;
-        }
-
-        .timeline-card-image {
-            width: 100%;
-            aspect-ratio: 3/4;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 15px;
-        }
-
-        .timeline-card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .timeline-card-rating {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 10px;
-        }
-
-        .timeline-card-rating .star {
-            font-size: 1rem;
-        }
-
-        .timeline-card-summary {
-            font-size: 0.85rem;
-            color: #bbb;
-            line-height: 1.5;
-        }
-
-        /* ============================================
-           PRINT STYLES (PDF EXPORT)
-        ============================================ */
-        @media print {
-            body {
-                background: white;
-                color: black;
-            }
-
-            .fab-container,
-            .lightbox,
-            .share-menu,
-            .share-overlay,
-            .scroll-indicator,
-            .lightbox-nav,
-            .lightbox-close {
-                display: none !important;
-            }
-
-            .hero {
-                page-break-after: always;
-            }
-
-            .session-card {
-                page-break-inside: avoid;
-                border: 1px solid #ccc;
-            }
-
-            .analysis-content {
-                max-height: none !important;
-            }
-
-            .comparator-slider {
-                display: none;
-            }
-        }
-
-        /* ============================================
-           RESPONSIVE - TIMELINE HORIZONTAL
-        ============================================ */
-        @media (max-width: 768px) {
-            .timeline-horizontal {
-                display: block;
-            }
-
-            .sessions-timeline {
-                display: none;
-            }
-
-            .fab-container {
-                bottom: 20px;
-                right: 20px;
-            }
-
-            .fab-button {
                 width: 50px;
                 height: 50px;
                 font-size: 1.2rem;
             }
 
-            .side-by-side {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .session-title {
+                font-size: 1.4rem;
             }
 
-            .charts-grid {
+            .gallery-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
             }
 
-            .circular-progress {
-                width: 130px;
-                height: 130px;
+            .comparator-label {
+                font-size: 0.7rem;
+                padding: 8px 15px;
             }
         }
 
@@ -2151,35 +1127,7 @@
         .mt-40 {
             margin-top: 40px;
         }
-
-        /* ============================================
-           GRÁFICO DE EVOLUCIÓN
-        ============================================ */
-        .evolution-chart-container {
-            background: var(--gris-medio);
-            border-radius: 20px;
-            padding: 30px;
-            margin-top: 40px;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .chart-wrapper {
-            position: relative;
-            height: 400px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .chart-wrapper {
-                height: 300px;
-            }
-
-            .evolution-chart-container {
-                padding: 20px;
-            }
-        }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -2188,21 +1136,21 @@
     ============================================ -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-badge">Noviembre 2024</div>
-            <h1>Primer<br>Carboncillo</h1>
-            <p class="hero-subtitle">Dibujo Académico · Figura Reclinada · Técnica de Carbón</p>
+            <div class="hero-badge">Octubre 2024 - Presente</div>
+            <h1>Portfolio<br>Artístico</h1>
+            <p class="hero-subtitle">Dibujo Académico · Anatomía · Técnicas Tradicionales</p>
             <div class="hero-stats">
                 <div class="stat-item">
                     <span class="stat-number" data-target="3">0</span>
-                    <span class="stat-label">Sesiones Completadas</span>
+                    <span class="stat-label">Sesiones</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-number" data-target="15">0</span>
-                    <span class="stat-label">Horas Invertidas</span>
+                    <span class="stat-label">Horas</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="75">0</span>
-                    <span class="stat-label">% Progreso</span>
+                    <span class="stat-number" data-target="9">0</span>
+                    <span class="stat-label">Dibujos</span>
                 </div>
             </div>
         </div>
@@ -2222,16 +1170,16 @@
             <div class="metrics-grid">
                 <div class="metric-card fade-in">
                     <div class="metric-header">
-                        <span class="metric-title">Tiempo Invertido</span>
+                        <span class="metric-title">Tiempo Total</span>
                     </div>
                     <div class="metric-value">15h</div>
                     <div class="progress-bar-container">
                         <div class="progress-label">
-                            <span>Primera Obra Carboncillo</span>
-                            <span>100%</span>
+                            <span>Completado</span>
+                            <span>60%</span>
                         </div>
                         <div class="progress-bar">
-                            <div class="progress-fill" data-progress="100"></div>
+                            <div class="progress-fill" data-progress="60"></div>
                         </div>
                     </div>
                 </div>
@@ -2240,26 +1188,26 @@
                     <div class="metric-header">
                         <span class="metric-title">Valoración Media</span>
                     </div>
-                    <div class="metric-value">4.0<span style="font-size: 1.5rem; color: #999;">/5</span></div>
+                    <div class="metric-value">4.3<span style="font-size: 1.5rem; color: #999;">/5</span></div>
                     <div class="progress-bar-container">
                         <div class="progress-label">
-                            <span>Nivel Alcanzado</span>
-                            <span>80%</span>
+                            <span>Evolución</span>
+                            <span>86%</span>
                         </div>
                         <div class="progress-bar">
-                            <div class="progress-fill" data-progress="80"></div>
+                            <div class="progress-fill" data-progress="86"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="metric-card fade-in" style="animation-delay: 0.2s;">
                     <div class="metric-header">
-                        <span class="metric-title">Progreso del Proyecto</span>
+                        <span class="metric-title">Próxima Sesión</span>
                     </div>
-                    <div class="metric-value">3<span style="font-size: 1.5rem; color: #999;">/4</span></div>
+                    <div class="metric-value" style="font-size: 1.5rem;">26 Nov</div>
                     <div class="progress-bar-container">
                         <div class="progress-label">
-                            <span>Sesiones Completadas</span>
+                            <span>Preparación</span>
                             <span>75%</span>
                         </div>
                         <div class="progress-bar">
@@ -2270,20 +1218,10 @@
             </div>
 
             <div class="metric-card fade-in" style="animation-delay: 0.3s;">
-                <h3 style="color: var(--dorado-clasico); margin-bottom: 25px; font-weight: 400; letter-spacing: 1px;">Habilidades Técnicas Desarrolladas</h3>
+                <h3 style="color: var(--dorado-clasico); margin-bottom: 25px; font-weight: 400; letter-spacing: 1px;">Habilidades Técnicas</h3>
                 <div class="skills-grid">
                     <div class="skill-item">
-                        <span class="skill-name">Encaje en Escorzo</span>
-                        <div class="skill-level">
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot"></div>
-                            <div class="skill-dot"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Manejo del Carboncillo</span>
+                        <span class="skill-name">Encaje y Proporción</span>
                         <div class="skill-level">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
@@ -2293,7 +1231,7 @@
                         </div>
                     </div>
                     <div class="skill-item">
-                        <span class="skill-name">Valores y Contraste</span>
+                        <span class="skill-name">Valores Tonales</span>
                         <div class="skill-level">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
@@ -2309,82 +1247,29 @@
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Acabados y Detalles</span>
+                        <div class="skill-level">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
                             <div class="skill-dot"></div>
                         </div>
                     </div>
                     <div class="skill-item">
-                        <span class="skill-name">Composición y Fondo</span>
+                        <span class="skill-name">Anatomía</span>
                         <div class="skill-level">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- GRÁFICOS CIRCULARES DE PROGRESO -->
-            <div class="section-header fade-in" style="margin-top: 80px;">
-                <h2 class="section-title">Análisis Visual de Progreso</h2>
-                <p class="section-subtitle">Métricas clave en gráficos circulares animados</p>
-            </div>
-
-            <div class="charts-grid fade-in">
-                <div class="circular-progress" data-progress="75">
-                    <svg width="150" height="150">
-                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
-                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress1"></circle>
-                    </svg>
-                    <div class="circular-progress-text">
-                        <span class="circular-progress-value">75%</span>
-                        <span class="circular-progress-label">Proyecto</span>
-                    </div>
-                </div>
-
-                <div class="circular-progress" data-progress="80">
-                    <svg width="150" height="150">
-                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
-                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress2"></circle>
-                    </svg>
-                    <div class="circular-progress-text">
-                        <span class="circular-progress-value">80%</span>
-                        <span class="circular-progress-label">Nivel</span>
-                    </div>
-                </div>
-
-                <div class="circular-progress" data-progress="95">
-                    <svg width="150" height="150">
-                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
-                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress3"></circle>
-                    </svg>
-                    <div class="circular-progress-text">
-                        <span class="circular-progress-value">95%</span>
-                        <span class="circular-progress-label">Valores</span>
-                    </div>
-                </div>
-
-                <div class="circular-progress" data-progress="85">
-                    <svg width="150" height="150">
-                        <circle class="circular-progress-bg" cx="75" cy="75" r="70"></circle>
-                        <circle class="circular-progress-fill" cx="75" cy="75" r="70" id="progress4"></circle>
-                    </svg>
-                    <div class="circular-progress-text">
-                        <span class="circular-progress-value">85%</span>
-                        <span class="circular-progress-label">Anatomía</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GRÁFICO DE EVOLUCIÓN TEMPORAL -->
-            <div class="evolution-chart-container fade-in">
-                <div class="section-header" style="margin-bottom: 10px;">
-                    <h2 class="section-title" style="font-size: 1.8rem;">Evolución Temporal</h2>
-                    <p class="section-subtitle">Progreso de habilidades técnicas a través de las sesiones</p>
-                </div>
-                <div class="chart-wrapper">
-                    <canvas id="evolutionChart"></canvas>
                 </div>
             </div>
         </div>
@@ -2396,34 +1281,17 @@
     <section class="section">
         <div class="container">
             <div class="section-header fade-in">
-                <h2 class="section-title">Evolución del Proceso</h2>
-                <p class="section-subtitle">Desliza para comparar sesión 1 vs sesión 3</p>
+                <h2 class="section-title">Comparador de Progreso</h2>
+                <p class="section-subtitle">Desliza para ver la evolución</p>
             </div>
 
             <div class="comparator fade-in">
                 <div class="comparator-container">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 Final" class="comparator-image">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 Encaje" class="comparator-image comparator-before" id="comparatorBefore">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9500.PNG" alt="Modelo Original" class="comparator-image">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión2.jpeg" alt="Dibujo Sesión 3" class="comparator-image comparator-before" id="comparatorBefore">
                     <div class="comparator-slider" id="comparatorSlider"></div>
-                    <div class="comparator-label before">ENCAJE INICIAL</div>
-                    <div class="comparator-label after">RESULTADO FINAL</div>
-                </div>
-            </div>
-
-            <!-- COMPARATIVA LADO A LADO -->
-            <div class="section-header fade-in" style="margin-top: 60px;">
-                <h2 class="section-title">Comparativa Lado a Lado</h2>
-                <p class="section-subtitle">Sesión 1 vs Sesión 3 · Apreciación visual directa</p>
-            </div>
-
-            <div class="side-by-side fade-in">
-                <div class="comparison-item">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 - Encaje">
-                    <div class="comparison-badge">SESIÓN 1</div>
-                </div>
-                <div class="comparison-item">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 - Final">
-                    <div class="comparison-badge">SESIÓN 3</div>
+                    <div class="comparator-label before">DIBUJO</div>
+                    <div class="comparator-label after">MODELO</div>
                 </div>
             </div>
         </div>
@@ -2436,88 +1304,79 @@
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">Galería Completa</h2>
-                <p class="section-subtitle">Click para ampliar · Evolución completa del proyecto</p>
-            </div>
-
-            <!-- FILTROS DE GALERÍA -->
-            <div class="gallery-filters fade-in">
-                <button class="filter-btn active" data-filter="all">Todas <span class="filter-count">(9)</span></button>
-                <button class="filter-btn" data-filter="modelo">Modelo <span class="filter-count">(1)</span></button>
-                <button class="filter-btn" data-filter="sesion1">Sesión 1 <span class="filter-count">(1)</span></button>
-                <button class="filter-btn" data-filter="sesion2">Sesión 2 <span class="filter-count">(1)</span></button>
-                <button class="filter-btn" data-filter="sesion3">Sesión 3 <span class="filter-count">(6)</span></button>
+                <p class="section-subtitle">Click para ampliar</p>
             </div>
 
             <div class="gallery-grid">
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" data-category="modelo">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/Esculturareferencia.jpeg" alt="Escultura de referencia">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9494.jpeg">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9494.jpeg" alt="Modelo de referencia">
                     <div class="gallery-overlay">
                         <div class="gallery-title">Modelo de Referencia</div>
-                        <div class="gallery-caption">Figura reclinada · Yeso académico</div>
+                        <div class="gallery-caption">Torso femenino · Yeso académico</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" data-category="sesion1" style="animation-delay: 0.1s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1 Encaje">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/2ªsesiónjpeg.jpeg" style="animation-delay: 0.1s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/2ªsesiónjpeg.jpeg" alt="Sesión 1">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Sesión I - Encaje</div>
-                        <div class="gallery-caption">Estructura inicial · Líneas de construcción</div>
+                        <div class="gallery-title">Sesión I</div>
+                        <div class="gallery-caption">5 Nov · Encaje inicial</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" data-category="sesion2" style="animation-delay: 0.2s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2 Modelado">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión.jpeg" style="animation-delay: 0.2s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión.jpeg" alt="Sesión 2">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Sesión II - Modelado</div>
-                        <div class="gallery-caption">Desarrollo de valores tonales</div>
+                        <div class="gallery-title">Sesión II</div>
+                        <div class="gallery-caption">12 Nov · Desarrollo tonal</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" data-category="sesion3" style="animation-delay: 0.3s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" alt="Sesión 3 Proceso">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión2.jpeg" style="animation-delay: 0.3s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión2.jpeg" alt="Sesión 3">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Sesión III - Mitad</div>
-                        <div class="gallery-caption">Desarrollo del fondo oscuro</div>
+                        <div class="gallery-title">Sesión III</div>
+                        <div class="gallery-caption">19 Nov · Modelado avanzado</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" data-category="sesion3" style="animation-delay: 0.4s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 Final">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión3.jpeg" style="animation-delay: 0.4s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión3.jpeg" alt="Sesión 3 - Detalle">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Sesión III - Final</div>
-                        <div class="gallery-caption">Resultado completo</div>
+                        <div class="gallery-title">Sesión III - Proceso</div>
+                        <div class="gallery-caption">19 Nov · Vista completa</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" data-category="sesion3" style="animation-delay: 0.5s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9705.jpeg" alt="Vista completa del trabajo">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión4.jpeg" style="animation-delay: 0.5s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión4.jpeg" alt="Sesión 3 - Final">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Vista Completa</div>
-                        <div class="gallery-caption">Dibujo con modelo</div>
+                        <div class="gallery-title">Sesión III - Detalle</div>
+                        <div class="gallery-caption">19 Nov · Acabados</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" data-category="sesion3" style="animation-delay: 0.6s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9707.jpeg" alt="Vista alternativa">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9500.PNG" style="animation-delay: 0.6s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9500.PNG" alt="Modelo - Vista frontal">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Vista Setup</div>
-                        <div class="gallery-caption">Trabajo en contexto</div>
+                        <div class="gallery-title">Modelo - Frontal</div>
+                        <div class="gallery-caption">Referencia fotográfica</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" data-category="sesion3" style="animation-delay: 0.7s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9709.jpeg" alt="Detalle del resultado">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9642.jpeg" style="animation-delay: 0.7s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9642.jpeg" alt="Comparativa final">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Detalle Final</div>
-                        <div class="gallery-caption">Vista cenital</div>
+                        <div class="gallery-title">Comparativa Final</div>
+                        <div class="gallery-caption">Dibujo vs Modelo</div>
                     </div>
                 </div>
 
-                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" data-category="sesion3" style="animation-delay: 0.8s;">
-                    <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" alt="Perspectiva final">
+                <div class="gallery-item fade-in" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9643.jpeg" style="animation-delay: 0.8s;">
+                    <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/IMG_9643.jpeg" alt="Setup final">
                     <div class="gallery-overlay">
-                        <div class="gallery-title">Perspectiva Final</div>
-                        <div class="gallery-caption">Vista angular del trabajo</div>
+                        <div class="gallery-title">Setup Final</div>
+                        <div class="gallery-caption">Vista completa del trabajo</div>
                     </div>
                 </div>
             </div>
@@ -2530,101 +1389,8 @@
     <section class="section">
         <div class="container">
             <div class="section-header fade-in">
-                <h2 class="section-title">Análisis Crítico por Sesiones</h2>
-                <p class="section-subtitle">Evaluación técnica profesional y constructiva</p>
-            </div>
-
-            <!-- TIMELINE HORIZONTAL (SOLO MÓVIL) -->
-            <div class="timeline-horizontal">
-                <div class="timeline-track">
-                    <!-- Card Sesión 1 -->
-                    <div class="timeline-card">
-                        <div class="timeline-card-header">
-                            <div class="timeline-card-number">1</div>
-                            <div class="timeline-card-title">
-                                <h4>SESIÓN I</h4>
-                                <span>5 Nov · 5h</span>
-                            </div>
-                        </div>
-                        <div class="timeline-card-image">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1">
-                        </div>
-                        <div class="timeline-card-rating">
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star">★</span>
-                        </div>
-                        <p class="timeline-card-summary">Encaje inicial sólido con proporciones correctas. Primera aproximación a pose reclinada con escorzo.</p>
-                    </div>
-
-                    <!-- Card Sesión 2 -->
-                    <div class="timeline-card">
-                        <div class="timeline-card-header">
-                            <div class="timeline-card-number">2</div>
-                            <div class="timeline-card-title">
-                                <h4>SESIÓN II</h4>
-                                <span>12 Nov · 5h</span>
-                            </div>
-                        </div>
-                        <div class="timeline-card-image">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2">
-                        </div>
-                        <div class="timeline-card-rating">
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star">★</span>
-                        </div>
-                        <p class="timeline-card-summary">Excelente progreso en valores tonales. Dominio del carboncillo con gradaciones suaves y control sofisticado.</p>
-                    </div>
-
-                    <!-- Card Sesión 3 -->
-                    <div class="timeline-card">
-                        <div class="timeline-card-header">
-                            <div class="timeline-card-number">3</div>
-                            <div class="timeline-card-title">
-                                <h4>SESIÓN III</h4>
-                                <span>19 Nov · 5h</span>
-                            </div>
-                        </div>
-                        <div class="timeline-card-image">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3">
-                        </div>
-                        <div class="timeline-card-rating">
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                            <span class="star active">★</span>
-                        </div>
-                        <p class="timeline-card-summary">Resultado excepcional. Fondo dramático, gama tonal completa y volumen tridimensional convincente. Nivel profesional.</p>
-                    </div>
-
-                    <!-- Card Sesión 4 (Próxima) -->
-                    <div class="timeline-card" style="opacity: 0.6;">
-                        <div class="timeline-card-header">
-                            <div class="timeline-card-number">4</div>
-                            <div class="timeline-card-title">
-                                <h4>SESIÓN IV</h4>
-                                <span>26 Nov · Próxima</span>
-                            </div>
-                        </div>
-                        <div class="timeline-card-image" style="background: linear-gradient(135deg, var(--gris-carbon), var(--gris-medio)); display: flex; align-items: center; justify-content: center; color: var(--dorado-clasico); font-size: 3rem;">
-                            🎯
-                        </div>
-                        <div class="timeline-card-rating">
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                        </div>
-                        <p class="timeline-card-summary">Sesión final de refinamiento. Objetivo: alcanzar 5 estrellas con acabados profesionales y detalles anatómicos.</p>
-                    </div>
-                </div>
+                <h2 class="section-title">Timeline de Sesiones</h2>
+                <p class="section-subtitle">Análisis detallado de cada jornada</p>
             </div>
 
             <div class="sessions-timeline">
@@ -2633,85 +1399,54 @@
                     <div class="session-header">
                         <div class="session-number">1</div>
                         <div class="session-info">
-                            <h3 class="session-title">SESIÓN I · ENCAJE</h3>
-                            <p class="session-date">Primera sesión · 5 horas · Carboncillo y lápiz</p>
+                            <h3 class="session-title">SESIÓN I</h3>
+                            <p class="session-date">5 de Noviembre, 2024 · 5 horas</p>
                         </div>
                         <div class="session-rating">
                             <span class="star active">★</span>
                             <span class="star active">★</span>
                             <span class="star active">★</span>
-                            <span class="star half">★</span>
+                            <span class="star active">★</span>
                             <span class="star">★</span>
                         </div>
                     </div>
 
                     <div class="session-images">
-                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/1ªsesion-encaje.jpeg" alt="Sesión 1">
-                            <div class="session-image-badge">ESTRUCTURA</div>
+                        <div class="session-image" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/2ªsesiónjpeg.jpeg">
+                            <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/2ªsesiónjpeg.jpeg" alt="Sesión 1">
+                            <div class="session-image-badge">ENCAJE</div>
                         </div>
                     </div>
 
                     <div class="session-analysis">
                         <div class="analysis-header" onclick="toggleAnalysis(this)">
-                            <h3>Análisis Técnico Detallado</h3>
+                            <h3>Análisis Técnico</h3>
                             <span class="analysis-toggle">▼</span>
                         </div>
                         <div class="analysis-content">
                             <div class="analysis-grid">
                                 <div class="analysis-item">
-                                    <h4><span class="analysis-icon">✓</span> Fortalezas del Encaje</h4>
-                                    <p>Para una primera aproximación a una pose reclinada con escorzo, el encaje muestra comprensión estructural sólida:</p>
-                                    <ul>
-                                        <li><strong>Líneas de construcción bien pensadas:</strong> Se observa el uso de ejes y líneas guía para establecer la estructura tridimensional</li>
-                                        <li><strong>Proporciones generales correctas:</strong> La relación entre torso y extremidades está bien observada</li>
-                                        <li><strong>Comprensión del escorzo:</strong> Difícil de capturar en poses reclinadas, aquí está razonablemente resuelto</li>
-                                        <li><strong>Planificación compositiva:</strong> El modelo está bien situado en el formato</li>
-                                    </ul>
+                                    <h4><span class="analysis-icon">✓</span> Fortalezas</h4>
+                                    <p>Encaje inicial muy sólido con proporciones generales bien capturadas. El eje central y las líneas de construcción muestran comprensión de la estructura tridimensional. La distribución del peso está bien observada.</p>
                                     <div class="analysis-tags">
-                                        <span class="tag">#Estructura</span>
                                         <span class="tag">#Proporción</span>
-                                        <span class="tag">#Escorzo</span>
-                                        <span class="tag">#Composición</span>
+                                        <span class="tag">#Estructura</span>
+                                        <span class="tag">#Construcción</span>
                                     </div>
                                 </div>
 
                                 <div class="analysis-item warning">
-                                    <h4><span class="analysis-icon">⚠</span> Áreas de Mejora Estructural</h4>
-                                    <p>Aspectos que requieren refinamiento en el encaje inicial:</p>
-                                    <ul>
-                                        <li><strong>Pierna izquierda (del modelo):</strong> Parece ligeramente corta en proporción al resto del cuerpo. El escorzo la acorta, pero podría ganar 10-15% de longitud</li>
-                                        <li><strong>Brazo derecho apoyado:</strong> El ángulo necesita un ajuste mínimo para que la conexión con el hombro sea más natural</li>
-                                        <li><strong>Algunas líneas auxiliares:</strong> Podrían ser más suaves y exploratorias, menos definitivas en esta fase</li>
-                                        <li><strong>Cabeza y cuello:</strong> La conexión podría estar más claramente definida estructuralmente</li>
-                                    </ul>
+                                    <h4><span class="analysis-icon">⚠</span> Áreas de Mejora</h4>
+                                    <p>La pierna de apoyo (derecha del modelo) necesita un poco más de masa/grosor en el gemelo para soportar el peso de manera más convincente. Los valores tonales aún están en fase inicial.</p>
                                     <div class="analysis-tags">
-                                        <span class="tag">#ProporcionalidadExtremidades</span>
-                                        <span class="tag">#ConexionesAnatómicas</span>
+                                        <span class="tag">#Anatomía</span>
+                                        <span class="tag">#Valores</span>
                                     </div>
                                 </div>
 
-                                <div class="analysis-item info">
-                                    <h4><span class="analysis-icon">💡</span> Contexto: Dificultad de la Pose</h4>
-                                    <p>Esta es una pose de alta complejidad para un primer carboncillo. Las figuras reclinadas presentan múltiples desafíos:</p>
-                                    <ul>
-                                        <li>Escorzos pronunciados en piernas y torso</li>
-                                        <li>Cambios de plano complejos en la superficie del cuerpo</li>
-                                        <li>Distribución del peso sobre una superficie horizontal</li>
-                                        <li>Relaciones espaciales no verticales</li>
-                                    </ul>
-                                    <p style="margin-top:10px;">Haber elegido esta pose demuestra ambición y voluntad de enfrentar retos técnicos significativos.</p>
-                                </div>
-
-                                <div class="analysis-item achievement">
-                                    <h4><span class="analysis-icon">🎯</span> Objetivos para Sesión 2</h4>
-                                    <p>Antes de avanzar al modelado, sería recomendable:</p>
-                                    <ul>
-                                        <li>Ajustar sutilmente la longitud de la pierna izquierda</li>
-                                        <li>Verificar ángulos de conexión en articulaciones</li>
-                                        <li>Comenzar a plantear grandes masas tonales</li>
-                                        <li>Identificar la fuente de luz y planificar sombras principales</li>
-                                    </ul>
+                                <div class="analysis-item" style="border-left-color: var(--dorado-clasico);">
+                                    <h4><span class="analysis-icon">🎯</span> Objetivos Próxima Sesión</h4>
+                                    <p>Desarrollar la gama tonal completa, trabajar los volúmenes principales y refinar las proporciones de las extremidades inferiores.</p>
                                 </div>
                             </div>
                         </div>
@@ -2723,8 +1458,8 @@
                     <div class="session-header">
                         <div class="session-number">2</div>
                         <div class="session-info">
-                            <h3 class="session-title">SESIÓN II · MODELADO</h3>
-                            <p class="session-date">Segunda sesión · 5 horas · Desarrollo tonal</p>
+                            <h3 class="session-title">SESIÓN II</h3>
+                            <p class="session-date">12 de Noviembre, 2024 · 5 horas</p>
                         </div>
                         <div class="session-rating">
                             <span class="star active">★</span>
@@ -2736,75 +1471,42 @@
                     </div>
 
                     <div class="session-images">
-                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/2ºsesión-modelado-.jpeg" alt="Sesión 2">
+                        <div class="session-image" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión.jpeg">
+                            <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión.jpeg" alt="Sesión 2">
                             <div class="session-image-badge">VALORES</div>
                         </div>
                     </div>
 
                     <div class="session-analysis">
                         <div class="analysis-header" onclick="toggleAnalysis(this)">
-                            <h3>Análisis Técnico Detallado</h3>
+                            <h3>Análisis Técnico</h3>
                             <span class="analysis-toggle">▼</span>
                         </div>
                         <div class="analysis-content">
                             <div class="analysis-grid">
                                 <div class="analysis-item">
-                                    <h4><span class="analysis-icon">✓</span> Dominio del Carboncillo</h4>
-                                    <p>Progreso excepcional en el manejo del medio blando. Se observa:</p>
-                                    <ul>
-                                        <li><strong>Control tonal sofisticado:</strong> La gradación es suave y controlada, especialmente en el torso y abdomen</li>
-                                        <li><strong>Comprensión del volumen:</strong> Los planos del cuerpo emergen tridimensionalmente de manera convincente</li>
-                                        <li><strong>Preservación de luces:</strong> Las zonas de luz están correctamente reservadas, lo que requiere planificación</li>
-                                        <li><strong>Transiciones sutiles:</strong> Los medios tonos entre luz y sombra muestran sensibilidad</li>
-                                        <li><strong>Anatomía observada:</strong> La caja torácica, abdomen y pelvis están bien modelados estructuralmente</li>
-                                    </ul>
+                                    <h4><span class="analysis-icon">✓</span> Fortalezas</h4>
+                                    <p>Excelente progreso en los valores tonales. La gradación es suave y controlada, especialmente en el torso. La luz está bien comprendida y los volúmenes empiezan a emerger de manera convincente. El modelado del abdomen y la caja torácica muestra gran sensibilidad.</p>
                                     <div class="analysis-tags">
-                                        <span class="tag">#Volumen</span>
+                                        <span class="tag">#Valores</span>
                                         <span class="tag">#Gradación</span>
-                                        <span class="tag">#ControlMedio</span>
-                                        <span class="tag">#Anatomía</span>
+                                        <span class="tag">#Volumen</span>
+                                        <span class="tag">#Luz</span>
                                     </div>
-                                </div>
-
-                                <div class="analysis-item">
-                                    <h4><span class="analysis-icon">🏆</span> Logro Técnico: Primera Obra con Carboncillo</h4>
-                                    <p>Para ser el primer trabajo con carboncillo, el nivel de control es notable:</p>
-                                    <ul>
-                                        <li>Evita el problema común de "empastar" el carbón excesivamente</li>
-                                        <li>Las gradaciones no muestran saltos bruscos de valor</li>
-                                        <li>El uso del difumino o papel está bien calibrado</li>
-                                        <li>Se aprecia diferencia entre zonas trabajadas con delicadeza vs zonas de mayor intensidad</li>
-                                    </ul>
                                 </div>
 
                                 <div class="analysis-item warning">
-                                    <h4><span class="analysis-icon">⚠</span> Oportunidades de Desarrollo</h4>
-                                    <p>Aspectos que elevarían el trabajo al siguiente nivel:</p>
-                                    <ul>
-                                        <li><strong>Fondo sin trabajar:</strong> El papel blanco del fondo dificulta valorar correctamente las luces máximas de la figura. Un tono medio en el fondo haría "cantar" las luces</li>
-                                        <li><strong>Bordes selectivos:</strong> Algunos bordes podrían ser más "perdidos" para crear atmósfera y evitar que todo tenga la misma definición</li>
-                                        <li><strong>Pierna en escorzo:</strong> Necesita mayor definición estructural, especialmente en la articulación de la rodilla y el gemelo</li>
-                                        <li><strong>Brazo apoyado:</strong> Podría tener más contraste para diferenciarlo del torso y ganar legibilidad</li>
-                                        <li><strong>Extremidades:</strong> Manos y pies necesitan más atención anatómica en la siguiente sesión</li>
-                                    </ul>
+                                    <h4><span class="analysis-icon">⚠</span> Áreas de Mejora</h4>
+                                    <p>El fondo aún está en blanco, lo que dificulta valorar correctamente las luces más altas del modelo. Algunos bordes podrían ser más sutiles, especialmente en las zonas de transición entre luz y sombra.</p>
                                     <div class="analysis-tags">
                                         <span class="tag">#Fondo</span>
                                         <span class="tag">#Bordes</span>
-                                        <span class="tag">#Contraste</span>
                                     </div>
                                 </div>
 
-                                <div class="analysis-item achievement">
-                                    <h4><span class="analysis-icon">🎯</span> Plan para Sesión Final</h4>
-                                    <p>Prioridades para completar la obra:</p>
-                                    <ul>
-                                        <li><strong>Crítico:</strong> Trabajar el fondo con un valor oscuro que sirva de "escenario" a la figura</li>
-                                        <li>Refinar bordes: algunos más perdidos, otros más definidos según importancia</li>
-                                        <li>Añadir acentos oscuros para aumentar el rango tonal completo</li>
-                                        <li>Definir mejor manos, pies y detalles anatómicos menores</li>
-                                        <li>Verificar que la fuente de luz sea consistente en toda la figura</li>
-                                    </ul>
+                                <div class="analysis-item" style="border-left-color: var(--dorado-clasico);">
+                                    <h4><span class="analysis-icon">🎯</span> Objetivos Próxima Sesión</h4>
+                                    <p>Trabajar el fondo para establecer el valor correcto de las luces. Refinar bordes y añadir detalles finales. Valorar la necesidad de ajustes anatómicos menores.</p>
                                 </div>
                             </div>
                         </div>
@@ -2816,122 +1518,73 @@
                     <div class="session-header">
                         <div class="session-number">3</div>
                         <div class="session-info">
-                            <h3 class="session-title">SESIÓN III · RESULTADO FINAL</h3>
-                            <p class="session-date">Sesión final · 5 horas · Acabados profesionales</p>
+                            <h3 class="session-title">SESIÓN III</h3>
+                            <p class="session-date">19 de Noviembre, 2024 · 5 horas</p>
                         </div>
                         <div class="session-rating">
                             <span class="star active">★</span>
                             <span class="star active">★</span>
                             <span class="star active">★</span>
                             <span class="star active">★</span>
-                            <span class="star half">★</span>
+                            <span class="star active">★</span>
                         </div>
                     </div>
 
                     <div class="session-images">
-                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión-mitad.jpeg" alt="Sesión 3 - Proceso">
+                        <div class="session-image" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión2.jpeg">
+                            <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión2.jpeg" alt="Sesión 3 - Vista 1">
+                            <div class="session-image-badge">RESULTADO FINAL</div>
+                        </div>
+                        <div class="session-image" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión3.jpeg">
+                            <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión3.jpeg" alt="Sesión 3 - Vista 2">
                             <div class="session-image-badge">PROCESO</div>
                         </div>
-                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/3ªsesión final.jpeg" alt="Sesión 3 - Final">
-                            <div class="session-image-badge">FINAL</div>
-                        </div>
-                        <div class="session-image" data-img="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg">
-                            <img src="Seguimiento dibujo/primer carboncillo Noviembre 2025/IMG_9710.jpeg" alt="Perspectiva">
-                            <div class="session-image-badge">VISTA</div>
+                        <div class="session-image" data-img="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión4.jpeg">
+                            <img src="Seguimiento dibujo/Primer dibujo lápiz. Octubre 2025/3ºsesión4.jpeg" alt="Sesión 3 - Detalle">
+                            <div class="session-image-badge">DETALLE</div>
                         </div>
                     </div>
 
                     <div class="session-analysis">
                         <div class="analysis-header" onclick="toggleAnalysis(this)">
-                            <h3>Análisis Crítico Final</h3>
+                            <h3>Análisis Técnico</h3>
                             <span class="analysis-toggle">▼</span>
                         </div>
                         <div class="analysis-content">
                             <div class="analysis-grid">
                                 <div class="analysis-item">
-                                    <h4><span class="analysis-icon">🏆</span> Logros Técnicos Excepcionales</h4>
-                                    <p>El resultado final demuestra un salto cualitativo significativo y dominio profesional:</p>
-                                    <ul>
-                                        <li><strong>Fondo dramático trabajado:</strong> El negro profundo del fondo transforma completamente la obra. Las luces ahora brillan con intensidad y la figura emerge del espacio de manera escultórica</li>
-                                        <li><strong>Gama tonal completa:</strong> Se aprovecha todo el rango del carboncillo, desde negros aterciopelados hasta blancos luminosos del papel</li>
-                                        <li><strong>Volumen tridimensional convincente:</strong> La figura tiene peso, masa y ocupa el espacio de manera creíble</li>
-                                        <li><strong>Contraste dramático profesional:</strong> La relación luz/sombra es potente y crea impacto visual inmediato</li>
-                                        <li><strong>Calidad atmosférica:</strong> El fondo oscuro crea profundidad y un ambiente contemplativo</li>
-                                        <li><strong>Texturas diferenciadas:</strong> Se distingue claramente entre la piel del yeso, la base/tela y el fondo</li>
-                                    </ul>
+                                    <h4><span class="analysis-icon">✓</span> Fortalezas Destacadas</h4>
+                                    <p>Resultado excepcional. El fondo trabajado permite que las luces brillen correctamente. El volumen es completamente tridimensional y convincente. La gradación tonal es magistral, especialmente en el torso y la transición hacia las extremidades. Los valores están perfectamente calibrados.</p>
                                     <div class="analysis-tags">
-                                        <span class="tag">#NivelProfesional</span>
-                                        <span class="tag">#ContrasteDramático</span>
-                                        <span class="tag">#GamaTonalCompleta</span>
+                                        <span class="tag">#Excelente</span>
+                                        <span class="tag">#Volumen</span>
+                                        <span class="tag">#Valores</span>
+                                        <span class="tag">#Acabados</span>
                                     </div>
                                 </div>
 
                                 <div class="analysis-item">
-                                    <h4><span class="analysis-icon">✓</span> Decisiones Compositivas Acertadas</h4>
-                                    <p>Aspectos que demuestran madurez artística:</p>
-                                    <ul>
-                                        <li><strong>Tratamiento del fondo:</strong> El negro no es plano, tiene variaciones sutiles que añaden riqueza visual</li>
-                                        <li><strong>Economía de medios:</strong> No todo está igualmente detallado, hay jerarquía visual (torso más trabajado que extremos)</li>
-                                        <li><strong>Manejo de reflejos:</strong> Los brillos en las zonas más iluminadas están bien observados y colocados</li>
-                                        <li><strong>Integración figura-fondo:</strong> Algunos bordes se pierden sutilmente en el fondo, evitando un "recorte" artificial</li>
-                                    </ul>
-                                </div>
-
-                                <div class="analysis-item achievement">
-                                    <h4><span class="analysis-icon">🌟</span> Hito Artístico</h4>
-                                    <p>Esta obra representa varios logros simultáneos:</p>
-                                    <ul>
-                                        <li><strong>Primera obra de carboncillo con calidad de portfolio</strong></li>
-                                        <li><strong>Pose compleja resuelta exitosamente:</strong> El escorzo está dominado</li>
-                                        <li><strong>Manejo profesional del medio blando:</strong> Control del carboncillo comparable a artistas con más experiencia</li>
-                                        <li><strong>Composición dramática:</strong> El uso del negro como recurso expresivo es efectivo</li>
-                                        <li><strong>Nivel técnico:</strong> Alcanza estándares académicos avanzados</li>
-                                    </ul>
-                                </div>
-
-                                <div class="analysis-item warning">
-                                    <h4><span class="analysis-icon">🔍</span> Refinamientos Menores Posibles</h4>
-                                    <p>Aspectos que, de ajustarse, llevarían la obra de 4.5 a 5 estrellas:</p>
-                                    <ul>
-                                        <li><strong>Pie derecho (del espectador):</strong> Podría tener más definición anatómica. Los dedos y el arco del pie son áreas complejas que beneficiarían de mayor estudio</li>
-                                        <li><strong>Mano apoyada:</strong> Necesita ligeramente más contraste para "leer" mejor. Actualmente se funde un poco con el brazo</li>
-                                        <li><strong>Transiciones en brazo apoyado:</strong> Algunas gradaciones podrían ser aún más sutiles en la zona del bíceps/tríceps</li>
-                                        <li><strong>Borde muslo izquierdo-fondo:</strong> Podría integrarse más orgánicamente, actualmente hay un contraste quizá demasiado duro</li>
-                                        <li><strong>Detalles anatómicos menores:</strong> Articulaciones de dedos de manos/pies podrían estudiarse con más profundidad</li>
-                                    </ul>
-                                    <p style="margin-top:10px;"><em>Importante: Estos son refinamientos muy sutiles en un trabajo ya excelente. No son errores, sino oportunidades de llevar cada detalle al máximo nivel.</em></p>
+                                    <h4><span class="analysis-icon">🏆</span> Logros Técnicos</h4>
+                                    <p>Primera obra con nivel profesional. Dominio de la gama tonal completa, desde los negros profundos hasta las luces altas. La comprensión anatómica y estructural es sólida. El modelado muestra sensibilidad y control técnico excepcional.</p>
                                     <div class="analysis-tags">
-                                        <span class="tag">#Refinamiento</span>
-                                        <span class="tag">#DetalleAnatómico</span>
+                                        <span class="tag">#Hito</span>
+                                        <span class="tag">#Profesional</span>
+                                        <span class="tag">#Maestría</span>
                                     </div>
                                 </div>
 
-                                <div class="analysis-item info">
-                                    <h4><span class="analysis-icon">📊</span> Comparativa con Estándares Académicos</h4>
-                                    <p>Evaluado contra criterios de escuelas de arte clásicas:</p>
-                                    <ul>
-                                        <li><strong>Encaje y proporción:</strong> 85% - Muy sólido con ajustes menores en extremidades</li>
-                                        <li><strong>Valores y contraste:</strong> 95% - Excepcional, gama completa bien aprovechada</li>
-                                        <li><strong>Volumen y modelado:</strong> 90% - Convincente, algunas áreas de refinamiento</li>
-                                        <li><strong>Composición:</strong> 92% - Decisiones maduras, uso efectivo del fondo</li>
-                                        <li><strong>Técnica/Medio:</strong> 88% - Control excelente para primera obra con carboncillo</li>
-                                    </ul>
-                                    <p style="margin-top:10px;"><strong>Valoración global: 90/100</strong> - Nivel avanzado/profesional inicial</p>
+                                <div class="analysis-item warning">
+                                    <h4><span class="analysis-icon">⚠</span> Oportunidades de Refinamiento</h4>
+                                    <p>Algunos bordes en las extremidades podrían suavizarse ligeramente más. La pierna derecha (desde el punto de vista del espectador) podría tener un ajuste mínimo en su grosor para una distribución de peso aún más natural.</p>
+                                    <div class="analysis-tags">
+                                        <span class="tag">#Detalles</span>
+                                        <span class="tag">#Refinamiento</span>
+                                    </div>
                                 </div>
 
-                                <div class="analysis-item achievement">
-                                    <h4><span class="analysis-icon">🎯</span> Próximos Desafíos Recomendados</h4>
-                                    <p>Basándome en las fortalezas demostradas, los siguientes retos lógicos serían:</p>
-                                    <ul>
-                                        <li><strong>Explorar otras poses complejas:</strong> Escorzos desde otros ángulos, contrapostos dinámicos</li>
-                                        <li><strong>Figura completa de pie:</strong> Trabajar relaciones de peso y equilibrio vertical</li>
-                                        <li><strong>Estudios de manos y pies:</strong> Sesiones dedicadas exclusivamente a estas áreas complejas</li>
-                                        <li><strong>Experimentar con iluminación:</strong> Luz lateral, contraluz, fuentes múltiples</li>
-                                        <li><strong>Variar formatos:</strong> Vertical, cuadrado, diferentes proporciones</li>
-                                        <li><strong>Series de apuntes rápidos:</strong> Poses de 20-30 min para agilizar el encaje</li>
-                                    </ul>
+                                <div class="analysis-item" style="border-left-color: var(--dorado-clasico);">
+                                    <h4><span class="analysis-icon">🎯</span> Próximos Desafíos</h4>
+                                    <p>Explorar poses más complejas con escorzos. Trabajar con modelos de figura completa. Experimentar con diferentes calidades de luz (luz lateral, contraluz). Estudiar manos y pies en detalle.</p>
                                 </div>
                             </div>
                         </div>
@@ -2948,54 +1601,30 @@
         <div class="container">
             <div class="next-session fade-in">
                 <div class="next-session-content">
-                    <h2>Sesión IV - Final</h2>
-                    <p class="countdown">Semana del 26 de Noviembre · Sesión de acabados y refinamiento</p>
-
-                    <div style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 15px; padding: 25px; margin-bottom: 30px; text-align: left;">
-                        <h3 style="color: var(--dorado-clasico); margin-bottom: 15px; font-size: 1.1rem; font-weight: 400;">🎯 Objetivos de la Sesión Final</h3>
-                        <p style="color: #ccc; line-height: 1.8; margin-bottom: 15px;">
-                            Esta última sesión se centrará en llevar la obra de <strong style="color: var(--dorado-clasico);">4.5 estrellas a 5 estrellas</strong> mediante refinamientos técnicos específicos y acabados profesionales.
-                        </p>
-                        <p style="color: #999; font-size: 0.9rem; font-style: italic;">
-                            Duración estimada: 3-4 horas de trabajo concentrado en detalles
-                        </p>
-                    </div>
+                    <h2>Próxima Sesión</h2>
+                    <p class="countdown">26 de Noviembre, 2024 · Dentro de 7 días</p>
 
                     <div class="checklist">
                         <div class="checklist-item" onclick="toggleCheck(this)">
                             <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Pie derecho:</strong> Añadir definición anatómica (dedos, arco plantar, tobillo)</div>
+                            <div class="checklist-text">Estudiar poses con escorzo (brazos extendidos, rotación)</div>
                         </div>
                         <div class="checklist-item" onclick="toggleCheck(this)">
                             <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Mano apoyada:</strong> Incrementar contraste para mejorar legibilidad vs brazo</div>
+                            <div class="checklist-text">Practicar estudios rápidos de manos y pies (30 min)</div>
                         </div>
                         <div class="checklist-item" onclick="toggleCheck(this)">
                             <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Brazo de apoyo:</strong> Suavizar gradaciones en zona bíceps/tríceps</div>
+                            <div class="checklist-text">Revisar anatomía de extremidades inferiores</div>
                         </div>
                         <div class="checklist-item" onclick="toggleCheck(this)">
                             <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Borde muslo-fondo:</strong> Integrar más orgánicamente, suavizar contraste duro</div>
+                            <div class="checklist-text">Experimentar con diferentes lápices (HB, 2B, 4B, 6B)</div>
                         </div>
                         <div class="checklist-item" onclick="toggleCheck(this)">
                             <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Articulaciones menores:</strong> Estudiar dedos manos/pies con más profundidad</div>
+                            <div class="checklist-text">Preparar referencias de obras maestras (Bargue, Loomis)</div>
                         </div>
-                        <div class="checklist-item" onclick="toggleCheck(this)">
-                            <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Revisión general:</strong> Verificar coherencia de luz en toda la figura</div>
-                        </div>
-                        <div class="checklist-item" onclick="toggleCheck(this)">
-                            <div class="checkbox"></div>
-                            <div class="checklist-text"><strong>Firma y fijador:</strong> Firmar la obra y aplicar fijador profesional</div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 30px; padding: 20px; background: rgba(46, 204, 113, 0.1); border-left: 3px solid var(--verde-exito); border-radius: 8px;">
-                        <p style="color: #ccc; font-size: 0.95rem; line-height: 1.7;">
-                            <strong style="color: var(--verde-exito);">💡 Recordatorio:</strong> Trabajar con luz natural o lámpara constante. Tomar foto del resultado final desde múltiples ángulos. Preparar marco/paspartú si se desea exponer.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -3007,95 +1636,22 @@
     ============================================ -->
     <footer>
         <div class="footer-content">
-            <p class="footer-quote">"El dibujo es la probidad del arte"</p>
-            <p class="footer-author">— Jean-Auguste-Dominique Ingres</p>
+            <p class="footer-quote">"El dibujo es la honestidad del arte. No hay posibilidad de hacer trampa."</p>
+            <p class="footer-author">— Salvador Dalí</p>
             <div class="footer-bottom">
-                <p>Portfolio Artístico · Primer Carboncillo · Noviembre 2024</p>
-                <p style="margin-top: 10px;">Valoración: 4.0/5 · Nivel: Avanzado · Tiempo invertido: 15 horas</p>
+                <p>Portfolio Artístico 2024 · Actualizado el 19 de Noviembre</p>
             </div>
         </div>
     </footer>
-
-    <!-- ============================================
-         FLOATING ACTION BUTTONS
-    ============================================ -->
-    <div class="fab-container">
-        <button class="fab-button" onclick="exportToPDF()" aria-label="Exportar a PDF">
-            <span class="fab-tooltip">Exportar a PDF</span>
-            📄
-        </button>
-        <button class="fab-button" onclick="toggleShareMenu()" aria-label="Compartir">
-            <span class="fab-tooltip">Compartir</span>
-            📤
-        </button>
-        <button class="fab-button" onclick="scrollToTop()" aria-label="Volver arriba">
-            <span class="fab-tooltip">Volver arriba</span>
-            ⬆️
-        </button>
-    </div>
-
-    <!-- ============================================
-         SHARE MENU
-    ============================================ -->
-    <div class="share-overlay" id="shareOverlay" onclick="toggleShareMenu()"></div>
-    <div class="share-menu" id="shareMenu">
-        <button class="share-close" onclick="toggleShareMenu()">×</button>
-        <h3>Compartir Portfolio</h3>
-        <div class="share-buttons">
-            <a href="#" class="share-btn" id="shareWhatsApp">
-                <span class="share-btn-icon">📱</span>
-                <span class="share-btn-label">WhatsApp</span>
-            </a>
-            <a href="#" class="share-btn" id="shareTwitter">
-                <span class="share-btn-icon">🐦</span>
-                <span class="share-btn-label">Twitter</span>
-            </a>
-            <a href="#" class="share-btn" id="shareFacebook">
-                <span class="share-btn-icon">📘</span>
-                <span class="share-btn-label">Facebook</span>
-            </a>
-            <a href="#" class="share-btn" id="shareLinkedIn">
-                <span class="share-btn-icon">💼</span>
-                <span class="share-btn-label">LinkedIn</span>
-            </a>
-            <a href="#" class="share-btn" id="shareEmail">
-                <span class="share-btn-icon">✉️</span>
-                <span class="share-btn-label">Email</span>
-            </a>
-            <button class="share-btn" onclick="copyLink()">
-                <span class="share-btn-icon">🔗</span>
-                <span class="share-btn-label">Copiar Link</span>
-            </button>
-        </div>
-    </div>
 
     <!-- ============================================
          LIGHTBOX
     ============================================ -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-close" onclick="closeLightbox()">×</div>
-        <div class="lightbox-download" onclick="downloadCurrentImage()" title="Descargar imagen">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-        </div>
-        <div class="lightbox-fullscreen" onclick="toggleFullscreen()" title="Pantalla completa">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="fullscreenIcon">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-            </svg>
-        </div>
-        <div class="lightbox-annotate" onclick="toggleAnnotationMode()" title="Añadir anotaciones" id="annotateBtn">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-            </svg>
-        </div>
         <div class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</div>
-        <div class="lightbox-content" id="lightboxContent">
+        <div class="lightbox-content">
             <img src="" alt="" class="lightbox-img" id="lightboxImg">
-            <div class="annotations-overlay" id="annotationsOverlay"></div>
         </div>
         <div class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</div>
     </div>
@@ -3180,47 +1736,6 @@
         }
 
         // ============================================
-        // FILTROS DE GALERÍA
-        // ============================================
-        function initGalleryFilters() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const galleryItems = document.querySelectorAll('.gallery-item[data-category]');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filter = btn.getAttribute('data-filter');
-
-                    // Actualizar botón activo
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-
-                    // Filtrar items
-                    galleryItems.forEach(item => {
-                        const category = item.getAttribute('data-category');
-
-                        if (filter === 'all' || category === filter) {
-                            item.classList.remove('filtered-out');
-                            item.style.animation = 'none';
-                            setTimeout(() => {
-                                item.style.animation = '';
-                            }, 10);
-                        } else {
-                            item.classList.add('filtered-out');
-                        }
-                    });
-
-                    // Reinitializar lightbox para actualizar el array de imágenes visibles
-                    updateLightboxImages();
-                });
-            });
-        }
-
-        function updateLightboxImages() {
-            const visibleItems = document.querySelectorAll('.gallery-item[data-img]:not(.filtered-out)');
-            lightboxImages = Array.from(visibleItems).map(item => item.getAttribute('data-img'));
-        }
-
-        // ============================================
         // LIGHTBOX
         // ============================================
         let currentLightboxIndex = 0;
@@ -3275,236 +1790,6 @@
             document.getElementById('lightboxImg').src = lightboxImages[currentLightboxIndex];
         }
 
-        function downloadCurrentImage() {
-            const currentImageSrc = lightboxImages[currentLightboxIndex];
-            const filename = currentImageSrc.split('/').pop();
-
-            // Crear un enlace temporal para descargar
-            const link = document.createElement('a');
-            link.href = currentImageSrc;
-            link.download = filename;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function toggleFullscreen() {
-            const lightbox = document.getElementById('lightbox');
-
-            if (!document.fullscreenElement) {
-                // Entrar en modo fullscreen
-                if (lightbox.requestFullscreen) {
-                    lightbox.requestFullscreen();
-                } else if (lightbox.webkitRequestFullscreen) { // Safari
-                    lightbox.webkitRequestFullscreen();
-                } else if (lightbox.msRequestFullscreen) { // IE11
-                    lightbox.msRequestFullscreen();
-                }
-                lightbox.classList.add('fullscreen-active');
-            } else {
-                // Salir de modo fullscreen
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) { // Safari
-                    document.webkitExitFullscreen();
-                } else if (document.msExitFullscreen) { // IE11
-                    document.msExitFullscreen();
-                }
-                lightbox.classList.remove('fullscreen-active');
-            }
-        }
-
-        // Listener para detectar cuando se sale del fullscreen con ESC
-        document.addEventListener('fullscreenchange', () => {
-            const lightbox = document.getElementById('lightbox');
-            if (!document.fullscreenElement) {
-                lightbox.classList.remove('fullscreen-active');
-            }
-        });
-
-        document.addEventListener('webkitfullscreenchange', () => {
-            const lightbox = document.getElementById('lightbox');
-            if (!document.webkitFullscreenElement) {
-                lightbox.classList.remove('fullscreen-active');
-            }
-        });
-
-        // ============================================
-        // SISTEMA DE ANOTACIONES
-        // ============================================
-        let annotationMode = false;
-        let annotations = {};
-        let annotationCounter = 0;
-
-        function toggleAnnotationMode() {
-            annotationMode = !annotationMode;
-            const overlay = document.getElementById('annotationsOverlay');
-            const btn = document.getElementById('annotateBtn');
-
-            if (annotationMode) {
-                overlay.classList.add('active');
-                btn.classList.add('active');
-                loadAnnotations();
-            } else {
-                overlay.classList.remove('active');
-                btn.classList.remove('active');
-            }
-        }
-
-        function initAnnotationSystem() {
-            const overlay = document.getElementById('annotationsOverlay');
-
-            overlay.addEventListener('click', (e) => {
-                if (!annotationMode) return;
-                if (e.target !== overlay) return;
-
-                const rect = overlay.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-                createAnnotationMarker(x, y);
-            });
-
-            // Cargar anotaciones cuando se abre una imagen
-            const originalOpenLightbox = window.openLightbox;
-            window.openLightbox = function(index) {
-                originalOpenLightbox(index);
-                setTimeout(() => loadAnnotations(), 100);
-            };
-        }
-
-        function createAnnotationMarker(x, y, text = '', id = null) {
-            const overlay = document.getElementById('annotationsOverlay');
-            const currentImage = lightboxImages[currentLightboxIndex];
-
-            if (!id) {
-                annotationCounter++;
-                id = Date.now() + '_' + annotationCounter;
-            }
-
-            // Crear marcador
-            const marker = document.createElement('div');
-            marker.className = 'annotation-marker';
-            marker.style.left = x + '%';
-            marker.style.top = y + '%';
-            marker.textContent = Object.keys(getImageAnnotations(currentImage)).length + 1;
-            marker.dataset.id = id;
-
-            // Mostrar formulario de nota al hacer click
-            marker.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showAnnotationNote(marker, text, id, x, y);
-            });
-
-            overlay.appendChild(marker);
-
-            // Si no hay texto, mostrar formulario inmediatamente
-            if (!text) {
-                showAnnotationNote(marker, '', id, x, y);
-            }
-
-            return { id, x, y, text };
-        }
-
-        function showAnnotationNote(marker, text, id, x, y) {
-            // Eliminar notas existentes
-            document.querySelectorAll('.annotation-note').forEach(n => n.remove());
-
-            const note = document.createElement('div');
-            note.className = 'annotation-note';
-
-            const rect = marker.getBoundingClientRect();
-            note.style.left = (rect.left + 20) + 'px';
-            note.style.top = rect.top + 'px';
-
-            note.innerHTML = `
-                <textarea placeholder="Escribe tu anotación aquí...">${text}</textarea>
-                <div class="annotation-note-buttons">
-                    <button class="annotation-note-btn save">Guardar</button>
-                    <button class="annotation-note-btn cancel">Cancelar</button>
-                    ${text ? '<button class="annotation-note-btn delete">Eliminar</button>' : ''}
-                </div>
-            `;
-
-            document.body.appendChild(note);
-
-            const textarea = note.querySelector('textarea');
-            textarea.focus();
-
-            // Botón guardar
-            note.querySelector('.save').addEventListener('click', () => {
-                const newText = textarea.value.trim();
-                if (newText) {
-                    saveAnnotation(id, x, y, newText);
-                    note.remove();
-                } else {
-                    alert('Por favor, escribe una anotación');
-                }
-            });
-
-            // Botón cancelar
-            note.querySelector('.cancel').addEventListener('click', () => {
-                if (!text) {
-                    // Si es nueva y se cancela, eliminar el marcador
-                    marker.remove();
-                }
-                note.remove();
-            });
-
-            // Botón eliminar
-            if (text) {
-                note.querySelector('.delete').addEventListener('click', () => {
-                    deleteAnnotation(id);
-                    marker.remove();
-                    note.remove();
-                });
-            }
-        }
-
-        function saveAnnotation(id, x, y, text) {
-            const currentImage = lightboxImages[currentLightboxIndex];
-
-            if (!annotations[currentImage]) {
-                annotations[currentImage] = {};
-            }
-
-            annotations[currentImage][id] = { x, y, text };
-            localStorage.setItem('imageAnnotations', JSON.stringify(annotations));
-        }
-
-        function deleteAnnotation(id) {
-            const currentImage = lightboxImages[currentLightboxIndex];
-
-            if (annotations[currentImage]) {
-                delete annotations[currentImage][id];
-                localStorage.setItem('imageAnnotations', JSON.stringify(annotations));
-            }
-        }
-
-        function loadAnnotations() {
-            const overlay = document.getElementById('annotationsOverlay');
-            overlay.innerHTML = '';
-
-            // Cargar desde localStorage
-            const saved = localStorage.getItem('imageAnnotations');
-            if (saved) {
-                annotations = JSON.parse(saved);
-            }
-
-            const currentImage = lightboxImages[currentLightboxIndex];
-            const imageAnnotations = annotations[currentImage];
-
-            if (imageAnnotations) {
-                Object.entries(imageAnnotations).forEach(([id, data]) => {
-                    createAnnotationMarker(data.x, data.y, data.text, id);
-                });
-            }
-        }
-
-        function getImageAnnotations(imageSrc) {
-            return annotations[imageSrc] || {};
-        }
-
         // ============================================
         // COMPARADOR ANTES/DESPUÉS
         // ============================================
@@ -3545,257 +1830,13 @@
         }
 
         // ============================================
-        // EXPORTAR A PDF
-        // ============================================
-        function exportToPDF() {
-            // Expandir todos los análisis antes de imprimir
-            document.querySelectorAll('.analysis-content').forEach(content => {
-                content.classList.add('open');
-            });
-
-            // Pequeño delay para que se expandan
-            setTimeout(() => {
-                window.print();
-            }, 300);
-        }
-
-        // ============================================
-        // COMPARTIR EN REDES
-        // ============================================
-        function toggleShareMenu() {
-            const menu = document.getElementById('shareMenu');
-            const overlay = document.getElementById('shareOverlay');
-            menu.classList.toggle('active');
-            overlay.classList.toggle('active');
-        }
-
-        function initShareButtons() {
-            const pageURL = encodeURIComponent(window.location.href);
-            const pageTitle = encodeURIComponent('Portfolio Artístico - Primer Carboncillo');
-            const pageDescription = encodeURIComponent('Dashboard profesional de seguimiento de dibujo académico con carboncillo');
-
-            // WhatsApp
-            document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${pageTitle}%20${pageURL}`;
-
-            // Twitter
-            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${pageTitle}&url=${pageURL}`;
-
-            // Facebook
-            document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${pageURL}`;
-
-            // LinkedIn
-            document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageURL}`;
-
-            // Email
-            document.getElementById('shareEmail').href = `mailto:?subject=${pageTitle}&body=${pageDescription}%0A%0A${pageURL}`;
-        }
-
-        function copyLink() {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                const btn = event.target.closest('.share-btn');
-                const originalText = btn.querySelector('.share-btn-label').textContent;
-                btn.querySelector('.share-btn-label').textContent = '¡Copiado!';
-                btn.style.background = 'rgba(46, 204, 113, 0.2)';
-                btn.style.borderColor = '#2ecc71';
-
-                setTimeout(() => {
-                    btn.querySelector('.share-btn-label').textContent = originalText;
-                    btn.style.background = '';
-                    btn.style.borderColor = '';
-                }, 2000);
-            });
-        }
-
-        // ============================================
-        // SCROLL TO TOP
-        // ============================================
-        function scrollToTop() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-
-        // ============================================
-        // CIRCULAR PROGRESS CHARTS
-        // ============================================
-        function animateCircularProgress() {
-            const circles = document.querySelectorAll('.circular-progress');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const circle = entry.target;
-                        const progressFill = circle.querySelector('.circular-progress-fill');
-                        const percentage = parseInt(circle.getAttribute('data-progress'));
-                        const circumference = 2 * Math.PI * 70; // radius = 70
-                        const offset = circumference - (percentage / 100) * circumference;
-
-                        setTimeout(() => {
-                            progressFill.style.strokeDashoffset = offset;
-                        }, 100);
-
-                        observer.unobserve(circle);
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            circles.forEach(circle => observer.observe(circle));
-        }
-
-        // ============================================
-        // GRÁFICO DE EVOLUCIÓN TEMPORAL
-        // ============================================
-        function initEvolutionChart() {
-            const ctx = document.getElementById('evolutionChart');
-            if (!ctx) return;
-
-            const evolutionChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Inicial', 'Sesión 1', 'Sesión 2', 'Sesión 3'],
-                    datasets: [
-                        {
-                            label: 'Valores Tonales',
-                            data: [40, 60, 75, 95],
-                            borderColor: '#d4af37',
-                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                            tension: 0.4,
-                            borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
-                            pointBackgroundColor: '#d4af37',
-                            pointBorderColor: '#1e1e1e',
-                            pointBorderWidth: 2
-                        },
-                        {
-                            label: 'Anatomía',
-                            data: [35, 55, 70, 85],
-                            borderColor: '#3498db',
-                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
-                            tension: 0.4,
-                            borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
-                            pointBackgroundColor: '#3498db',
-                            pointBorderColor: '#1e1e1e',
-                            pointBorderWidth: 2
-                        },
-                        {
-                            label: 'Composición',
-                            data: [45, 65, 75, 80],
-                            borderColor: '#2ecc71',
-                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
-                            tension: 0.4,
-                            borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
-                            pointBackgroundColor: '#2ecc71',
-                            pointBorderColor: '#1e1e1e',
-                            pointBorderWidth: 2
-                        },
-                        {
-                            label: 'Técnica',
-                            data: [30, 50, 65, 80],
-                            borderColor: '#e67e22',
-                            backgroundColor: 'rgba(230, 126, 34, 0.1)',
-                            tension: 0.4,
-                            borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
-                            pointBackgroundColor: '#e67e22',
-                            pointBorderColor: '#1e1e1e',
-                            pointBorderWidth: 2
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false
-                    },
-                    plugins: {
-                        legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                color: '#f5f5f0',
-                                font: {
-                                    size: 13,
-                                    weight: '500'
-                                },
-                                padding: 15,
-                                usePointStyle: true,
-                                pointStyle: 'circle'
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(30, 30, 30, 0.95)',
-                            titleColor: '#d4af37',
-                            bodyColor: '#f5f5f0',
-                            borderColor: '#d4af37',
-                            borderWidth: 1,
-                            padding: 12,
-                            displayColors: true,
-                            callbacks: {
-                                label: function(context) {
-                                    return context.dataset.label + ': ' + context.parsed.y + '/100';
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100,
-                            ticks: {
-                                color: '#999',
-                                font: {
-                                    size: 12
-                                },
-                                stepSize: 20,
-                                callback: function(value) {
-                                    return value;
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.05)',
-                                drawBorder: false
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#f5f5f0',
-                                font: {
-                                    size: 12,
-                                    weight: '500'
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.05)',
-                                drawBorder: false
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        // ============================================
         // INIT
         // ============================================
         window.addEventListener('load', () => {
             animateNumbers();
             animateProgressBars();
             handleScrollAnimations();
-            initShareButtons();
-            animateCircularProgress();
-            initEvolutionChart();
-            initGalleryFilters();
             initLightbox();
-            initAnnotationSystem();
             initComparator();
         });
 
@@ -3817,21 +1858,6 @@
                 if (touchEndX < touchStartX - 50) navigateLightbox(1);
                 if (touchEndX > touchStartX + 50) navigateLightbox(-1);
             }
-        }
-
-        // ============================================
-        // SERVICE WORKER - PWA
-        // ============================================
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js')
-                    .then(registration => {
-                        console.log('Service Worker registrado:', registration.scope);
-                    })
-                    .catch(error => {
-                        console.log('Error al registrar Service Worker:', error);
-                    });
-            });
         }
     </script>
 
