@@ -361,6 +361,7 @@ body {
 .gallery-item {
     position: relative;
     aspect-ratio: 3/4;
+    max-height: 400px;
     border-radius: 15px;
     overflow: hidden;
     cursor: pointer;
@@ -1434,4 +1435,91 @@ footer {
     color: var(--negro-profundo);
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ============================================
+   GRÁFICOS CIRCULARES SVG
+============================================ */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.circular-progress {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circular-progress svg {
+    transform: rotate(-90deg);
+}
+
+.circular-progress-bg {
+    fill: none;
+    stroke: var(--gris-medio);
+    stroke-width: 8;
+}
+
+.circular-progress-fill {
+    fill: none;
+    stroke: var(--dorado-clasico);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 2s ease-out;
+}
+
+.circular-progress-text {
+    position: absolute;
+    text-align: center;
+}
+
+.circular-progress-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dorado-clasico);
+}
+
+.circular-progress-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* ============================================
+   GRÁFICO CHART.JS (EVOLUCIÓN TEMPORAL)
+============================================ */
+.evolution-chart-container {
+    margin: 60px 0;
+    padding: 40px;
+    background: var(--gris-antracita);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 400px;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .chart-wrapper {
+        height: 300px;
+    }
+
+    .charts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
 }
